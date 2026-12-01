@@ -1,0 +1,19 @@
+# Never in the image: secrets, local data, and what only the developer needs.
+.env
+.env.*
+!.env.example
+.git
+.github
+.venv
+venv
+storage
+tests
+content/eval_results
+infrastructure
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.ruff_cache
+.fastembed_cache
+*.zip
+*.pdf

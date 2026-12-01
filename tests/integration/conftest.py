@@ -57,6 +57,11 @@ def pytest_collection_modifyitems(config, items):
     reason = _skip_reason()
     if reason is None:
         return
+    # On GitHub (CI) a skip would hide that nothing was tested: fail instead.
+    import os
+
+    if os.environ.get("REQUIRE_INTEGRATION"):
+        raise pytest.UsageError(f"Integration tests cannot run: {reason}")
     skip = pytest.mark.skip(reason=reason)
     for item in items:
         if "integration" in item.keywords:

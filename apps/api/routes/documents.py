@@ -26,7 +26,7 @@ from apps.api.curriculum import SourceKind
 from ai.ingestion.extract import SUPPORTED_SUFFIXES
 from apps.api.config import settings
 from apps.api.db import get_db
-from apps.api.models import Document, DocumentChunk, IngestStatus
+from apps.api.models import Document, DocumentChunk, IngestStatus, stored_file
 from apps.api.schemas import DocumentOut
 from apps.api.services.ingestion_service import compute_checksum, ingest_document
 from apps.api.student import active_student_id
@@ -206,7 +206,7 @@ def reingest(
 ):
     """Re-run ingestion, e.g. after changing the chunking settings."""
     document = _visible(db, document_id, own_only=True)
-    if not Path(document.storage_path).exists():
+    if not stored_file(document.storage_path).exists():
         raise HTTPException(status_code=410, detail="The original file is no longer on disk.")
 
     document.status = IngestStatus.pending
@@ -229,7 +229,7 @@ def delete_document(document_id: uuid.UUID, db: Session = Depends(get_db)):
             detail="Built-in course material cannot be removed.",
         )
 
-    Path(document.storage_path).unlink(missing_ok=True)
+    stored_file(document.storage_path).unlink(missing_ok=True)
     db.delete(document)  # chunks cascade
     db.commit()
 

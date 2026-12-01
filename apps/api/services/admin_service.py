@@ -92,6 +92,10 @@ def overview(db: Session, settings) -> dict:
         FROM limit_refusals WHERE created_at >= :since GROUP BY which ORDER BY 2 DESC""",
         since=since)
 
+    errors = _rows(db, """
+        SELECT created_at, method, path, error, "where" FROM server_errors
+        WHERE created_at >= :since ORDER BY created_at DESC LIMIT 50""", since=since)
+
     waiting = _one(db, """
         SELECT (SELECT count(*) FROM answer_reports WHERE resolved_at IS NULL) AS answer_reports,
                (SELECT count(*) FROM question_flags WHERE resolved_at IS NULL) AS question_flags,
@@ -125,4 +129,8 @@ def overview(db: Session, settings) -> dict:
         "quizzes": {"answers": quizzes["answers"], "students": quizzes["students"],
                     "right": _num(quizzes["right"], 3)},
         "waiting": waiting,
+        "errors": {"count": len(errors),
+                   "latest": [{"at": e["created_at"].isoformat(), "method": e["method"],
+                               "path": e["path"], "error": e["error"], "where": e["where"]}
+                              for e in errors[:8]]},
     }

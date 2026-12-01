@@ -123,6 +123,7 @@ def init_db() -> None:
         answer_reports,
         auth,
         observability,
+        production,
         curriculum,
         models,
         planner,

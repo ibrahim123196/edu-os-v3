@@ -1,0 +1,103 @@
+# Milestone 9: every push to GitHub is checked before it could go live.
+#
+# 1. tests:  every test, including the integration tests that skip on
+#            Ibrahim's machine, against a throwaway Postgres with pgvector.
+# 2. docker: the server image is built, started and asked if it is healthy;
+#            and it must refuse to start with unsafe production settings.
+#
+# Runs on GitHub's machines, within the free monthly minutes an account
+# gets (about 10 minutes a push). A red cross on a commit means do not
+# deploy it.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: eduos
+          POSTGRES_PASSWORD: eduos
+          POSTGRES_DB: eduos
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U eduos -d eduos"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg://eduos:eduos@localhost:5432/eduos
+      LLM_PROVIDER: echo
+      FASTEMBED_CACHE_PATH: ${{ github.workspace }}/.fastembed_cache
+      # Fail, rather than skip, if the integration tests cannot run here.
+      REQUIRE_INTEGRATION: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Cache the search models
+        uses: actions/cache@v4
+        with:
+          path: .fastembed_cache
+          key: fastembed-bge-small-en-v1.5-ms-marco-MiniLM-L-6-v2
+      - name: Test
+        run: python -m pytest
+      - name: Router benchmark
+        run: python -m ai.evaluation.router_eval
+
+  docker:
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: eduos
+          POSTGRES_PASSWORD: eduos
+          POSTGRES_DB: eduos
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U eduos -d eduos"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the server image
+        run: docker build -t eduos .
+      - name: It refuses unsafe production settings
+        run: |
+          set +e
+          out=$(docker run --rm --network host -e ENVIRONMENT=production \
+                -e DATABASE_URL=postgresql+psycopg://eduos:eduos@localhost:5432/eduos \
+                eduos 2>&1)
+          code=$?
+          echo "$out" | tail -8
+          test $code -ne 0 || { echo "It started with unsafe settings"; exit 1; }
+          echo "$out" | grep -q "will not start in production" || exit 1
+      - name: It starts and answers
+        run: |
+          docker run -d --name eduos --network host \
+            -e DATABASE_URL=postgresql+psycopg://eduos:eduos@localhost:5432/eduos \
+            -e LLM_PROVIDER=echo -e ENVIRONMENT=staging eduos
+          for i in $(seq 1 60); do
+            curl -fs http://localhost:8000/health && break
+            sleep 2
+          done
+          echo
+          curl -fs http://localhost:8000/health | grep -q '"status":"ok"'
+          curl -fsI http://localhost:8000/ | grep -qi "x-frame-options: DENY"
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8000/progress)" = "401"
+          echo "Healthy, protected, and asks for a login."
+      - name: Server log
+        if: always()
+        run: docker logs eduos 2>&1 | tail -40 || true

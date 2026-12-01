@@ -1,0 +1,8 @@
+# Files read by Linux (the server image, GitHub) keep Linux line endings,
+# whatever the editor on Windows prefers: a Windows line ending inside a
+# Dockerfile breaks the build.
+Dockerfile text eol=lf
+.dockerignore text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.sh text eol=lf

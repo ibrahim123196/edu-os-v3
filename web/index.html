@@ -1124,6 +1124,7 @@
       <section class="panel"><h2>Answers and quizzes, last 7 days</h2><div id="adminAnswers"></div></section>
       <section class="panel"><h2>How messages were routed, last 7 days</h2><div id="adminRouting"></div></section>
       <section class="panel"><h2>Waiting for you</h2><div id="adminWaiting"></div></section>
+      <section class="panel"><h2>Server errors, last 7 days</h2><div id="adminErrors"></div></section>
     </div>
   </div>
 </div>
@@ -2093,7 +2094,8 @@ async function loadAdmin() {
     tile(d.answers.answers, `tutor answers this week`) +
     tile(secs(d.answers.median_ms), `typical answer time (slowest 5%: ${secs(d.answers.p95_ms)})`) +
     tile(refusals, 'times a limit stopped a student this week', refusals > 0) +
-    tile(waiting, 'reports waiting for you', waiting > 0);
+    tile(waiting, 'reports waiting for you', waiting > 0) +
+    tile(d.errors.count, 'server errors this week', d.errors.count > 0);
 
   const top = Math.max(...s.days.map((x) => x.cost_usd), 0.0001);
   $('adminSpend').innerHTML = table(
@@ -2132,6 +2134,13 @@ async function loadAdmin() {
   $('adminRouting').innerHTML = table([['Went to'], ['Decided by'], ['Messages', 1], ['Share', 1]],
     d.routing.map((r) => [names[r.intent] || escapeHtml(r.intent), how[r.source] || r.source,
       r.messages, pct(r.messages, total)]));
+
+  $('adminErrors').innerHTML = d.errors.count
+    ? '<p class="hint">Something failed that should not have. The student saw "Something went wrong"; the server log has the details at the same time.</p>'
+      + table([['When'], ['Request'], ['Error'], ['Where in the code']],
+        d.errors.latest.map((e) => [new Date(e.at).toLocaleString(), `${escapeHtml(e.method)} ${escapeHtml(e.path)}`,
+          escapeHtml(e.error), `<code style="font-size:11.5px">${escapeHtml(e.where || '')}</code>`]))
+    : '<p class="hint">None. Good.</p>';
 
   const w = d.waiting;
   $('adminWaiting').innerHTML = table([['What'], ['Waiting', 1], ['How to review']], [

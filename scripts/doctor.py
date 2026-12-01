@@ -28,7 +28,7 @@ from apps.api.curriculum import (
     chunk_concepts,
 )
 from apps.api.db import session_scope
-from apps.api.models import Document, DocumentChunk, IngestStatus
+from apps.api.models import Document, DocumentChunk, IngestStatus, stored_file
 
 PASS, WARN, FAIL = "OK  ", "WARN", "FAIL"
 _counts = {PASS: 0, WARN: 0, FAIL: 0}
@@ -96,7 +96,7 @@ def check_documents(db) -> None:
 
     missing = [
         d for d in db.scalars(select(Document)).all()
-        if d.storage_path and not Path(d.storage_path).exists()
+        if d.storage_path and not stored_file(d.storage_path).exists()
     ]
     if missing:
         report(

@@ -22,7 +22,7 @@ from sqlalchemy.orm import Session
 
 from ai.ingestion import figures
 from apps.api.config import settings
-from apps.api.models import Document, DocumentChunk
+from apps.api.models import Document, DocumentChunk, stored_file
 
 log = logging.getLogger(__name__)
 
@@ -52,7 +52,7 @@ def picture(db: Session, document_id: uuid.UUID, label: str, page_hint: int | No
     doc = db.get(Document, document_id)
     if doc is None:
         return None
-    source = Path(doc.storage_path)
+    source = stored_file(doc.storage_path)
     if source.suffix.lower() != ".pdf" or not source.exists():
         return None
     try:

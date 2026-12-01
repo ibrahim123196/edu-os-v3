@@ -14,6 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from apps.api.config import settings
 from apps.api.db import init_db
 from apps.api.auth import LoginMiddleware
+from apps.api.production import SecurityAndLogMiddleware, check_or_stop, on_unexpected_error
 from apps.api.routes import admin, assistant, auth, chat, documents, figures, health, plan, progress, quiz
 
 logging.basicConfig(
@@ -28,6 +29,7 @@ WEB_DIR = Path(__file__).resolve().parents[2] / "web"
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     log.info("Starting %s (%s)", settings.app_name, settings.environment)
+    check_or_stop(settings)  # production: refuse unsafe settings, say why
     init_db()
     Path(settings.upload_dir).mkdir(parents=True, exist_ok=True)
     yield
@@ -46,7 +48,9 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://localhost:8000"],
+    # The page and the API share one address, so a deployed EduOS needs no
+    # other origin; CORS_ORIGINS lists any that should (none by default).
+    allow_origins=settings.allowed_origins(),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -54,6 +58,10 @@ app.add_middleware(
 # Added after CORS, so it runs first: who is asking is settled before
 # anything else looks at the request.
 app.add_middleware(LoginMiddleware)
+# Added last, so it is the outermost: every response, even a refusal from
+# the login check, gets the browser protections and a line in the log.
+app.add_middleware(SecurityAndLogMiddleware)
+app.add_exception_handler(Exception, on_unexpected_error)
 
 app.include_router(health.router)
 app.include_router(auth.router)

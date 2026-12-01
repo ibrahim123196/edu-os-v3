@@ -37,7 +37,7 @@ from pathlib import Path
 
 from apps.api import auth
 from apps.api.db import init_db, session_scope
-from apps.api.models import Conversation, Document
+from apps.api.models import Conversation, Document, stored_file
 from apps.api.quiz import Attempt
 from apps.api.student import STUDENTS, Student
 
@@ -149,7 +149,7 @@ def cmd_delete(db, args, confirm=input) -> None:
     if confirm("  Type the email again to delete: ").strip().lower() != email:
         raise ValueError("The email did not match, so nothing was deleted.")
 
-    files = [Path(d.storage_path) for d in uploads]
+    files = [stored_file(d.storage_path) for d in uploads]
     doc_ids = [str(d.id) for d in uploads]
     name = student.display_name
     db.delete(student)  # the database removes everything linked to it

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import enum
 import uuid
+from pathlib import Path
 from datetime import datetime
 
 from pgvector.sqlalchemy import Vector
@@ -42,6 +43,23 @@ def _current_student():
     from apps.api.student import active_student_id
 
     return active_student_id()
+
+
+def stored_file(storage_path: str) -> Path:
+    """Where a document's file is on this machine.
+
+    The saved path is where it was first put, written the way that machine
+    writes paths ("storage\\uploads\\<id>.pdf" on Windows). On a server the
+    same files sit in UPLOAD_DIR under the same name, so when the saved path
+    does not exist, the name is looked up there.
+    """
+    from apps.api.config import get_settings
+
+    saved = Path(storage_path)
+    if saved.exists():
+        return saved
+    name = storage_path.replace("\\", "/").rsplit("/", 1)[-1]
+    return Path(get_settings().upload_dir) / name
 
 
 def _upload_owner(context):

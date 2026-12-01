@@ -21,6 +21,17 @@ class Settings(BaseSettings):
     app_name: str = "EduOS"
     environment: Literal["local", "staging", "production"] = "local"
     log_level: str = "INFO"
+    # Other web addresses allowed to call the API from a browser. None are
+    # needed when the page and the API share an address, as they do once
+    # deployed; locally the defaults cover a separate dev server.
+    cors_origins: list[str] | None = None
+
+    def allowed_origins(self) -> list[str]:
+        if self.cors_origins is not None:
+            return self.cors_origins
+        if self.environment == "local":
+            return ["http://localhost:3000", "http://localhost:8000"]
+        return []
 
     # --- Database ---------------------------------------------------------
     database_url: str = "postgresql+psycopg://eduos:eduos@localhost:5432/eduos"

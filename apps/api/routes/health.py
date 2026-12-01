@@ -7,7 +7,7 @@ missing API key and an empty index.
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Response
 from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session
 
@@ -21,7 +21,9 @@ router = APIRouter(tags=["system"])
 
 
 @router.get("/health", response_model=HealthResponse)
-def health(db: Session = Depends(get_db)):
+def health(response: Response, db: Session = Depends(get_db)):
+    """503 when the database cannot be reached, so a host restarts or alerts.
+    In production the error itself is not shown: it can name the server."""
     database = "ok"
     documents_ready = 0
     chunks_indexed = 0
@@ -43,7 +45,9 @@ def health(db: Session = Depends(get_db)):
             )
         )
     except Exception as exc:
-        database = f"error: {exc}"
+        database = ("error" if settings.environment == "production"
+                    else f"error: {exc}")
+        response.status_code = 503
 
     try:
         get_llm()

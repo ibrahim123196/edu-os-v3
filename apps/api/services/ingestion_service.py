@@ -30,7 +30,7 @@ from ai.ingestion.tagging import tag_chunks
 from ai.retrieval.spelling import rebuild_vocabulary
 from apps.api.config import settings
 from apps.api.db import session_scope
-from apps.api.models import Document, DocumentChunk, IngestStatus
+from apps.api.models import Document, DocumentChunk, IngestStatus, stored_file
 
 log = logging.getLogger(__name__)
 
@@ -60,7 +60,7 @@ def ingest_document(document_id, rebuild_vocab: bool = True) -> None:
         doc.status = IngestStatus.processing
         doc.error = None
         db.commit()
-        path = Path(doc.storage_path)
+        path = stored_file(doc.storage_path)
         subject, grade = doc.subject, doc.grade
         doc_filename = doc.filename
         chapter_id = doc.chapter_id

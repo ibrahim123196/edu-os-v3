@@ -21,7 +21,7 @@ services:
   api:
     build:
       context: .
-      dockerfile: infrastructure/docker/Dockerfile.api
+      dockerfile: Dockerfile
     container_name: eduos-api
     depends_on:
       db:
@@ -29,16 +29,14 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg://eduos:eduos@db:5432/eduos
       UPLOAD_DIR: /data/uploads
+      ENVIRONMENT: local
     env_file:
       - .env
     ports:
       - "8000:8000"
     volumes:
-      - eduos-uploads:/data/uploads
-      # Cache the embedding model so a rebuild does not re-download it.
-      - eduos-models:/root/.cache
+      - eduos-data:/data
 
 volumes:
   eduos-pgdata:
-  eduos-uploads:
-  eduos-models:
+  eduos-data:
