@@ -122,6 +122,7 @@ def init_db() -> None:
         ai_limits,
         answer_reports,
         auth,
+        observability,
         curriculum,
         models,
         planner,
@@ -145,6 +146,7 @@ def init_db() -> None:
             ("email", "varchar(320)"),
             ("password_hash", "varchar(300)"),
             ("last_login_at", "timestamptz"),
+            ("is_admin", "boolean NOT NULL DEFAULT false"),
         ):
             conn.execute(text(f"ALTER TABLE students ADD COLUMN IF NOT EXISTS {column} {spec}"))
         conn.execute(text(

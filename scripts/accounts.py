@@ -7,6 +7,8 @@ makes every account here and hands over the email and starting password.
     python -m scripts.accounts add   --email asha@example.com --name "Asha"
     python -m scripts.accounts reset --email asha@example.com
     python -m scripts.accounts delete --email asha@example.com
+    python -m scripts.accounts admin  --email you@example.com      # can open the admin page
+    python -m scripts.accounts admin  --email you@example.com --off
 
 `claim` gives one of the two stand-in students a login: "local" holds every
 answer, plan and upload from before accounts, so claiming it keeps all of
@@ -165,6 +167,17 @@ def cmd_delete(db, args, confirm=input) -> None:
     print(f"\n  Deleted {name}.")
 
 
+def cmd_admin(db, args) -> None:
+    email = _email(args.email)
+    student = db.scalar(select(Student).where(Student.email == email))
+    if student is None:
+        raise ValueError(f"No account has the email {email}.")
+    student.is_admin = not args.off
+    db.flush()
+    print(f"\n  {student.display_name} {'can' if student.is_admin else 'can no longer'} "
+          "open the admin page. (Reload EduOS to see the change.)")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m scripts.accounts",
                                      description="Make and manage student accounts.")
@@ -189,10 +202,14 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("delete", help="remove a student and everything that is theirs")
     p.add_argument("--email", required=True)
 
+    p = sub.add_parser("admin", help="let an account open the admin page")
+    p.add_argument("--email", required=True)
+    p.add_argument("--off", action="store_true", help="take it away again")
+
     args = parser.parse_args(argv)
     init_db()  # the login columns exist even if the server has not run yet
     commands = {"list": cmd_list, "claim": cmd_claim, "add": cmd_add, "reset": cmd_reset,
-                "delete": cmd_delete}
+                "delete": cmd_delete, "admin": cmd_admin}
     try:
         with session_scope() as db:
             commands[args.command](db, args)

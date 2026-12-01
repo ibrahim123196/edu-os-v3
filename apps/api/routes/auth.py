@@ -34,6 +34,7 @@ def _me(student: Student) -> dict:
         # The page says so: a progress page full of test clicks looks
         # exactly like a real one.
         "is_test": student.id == TEST_STUDENT_ID,
+        "is_admin": bool(student.is_admin),
     }
 
 

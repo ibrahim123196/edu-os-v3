@@ -107,14 +107,17 @@ def _exam_words(text: str) -> tuple[str, str]:
 
 
 # Said by the student about their own plan: "my", "I", or an order.
-_OWN = re.compile(r"\b(i|i'm|im|i've|i'll|my|me|our|we|add|move|remove|delete|cancel|"
-                  r"postpone|reschedule|shift|change|set)\b")
+_OWN = re.compile(r"\b(i|i'm|im|i've|i'll|my|me|our|we|add|new|move|remove|delete|cancel|"
+                  r"postpone|reschedule|shift|change|set|got (moved|postponed|rescheduled|"
+                  r"cancelled|canceled|preponed|shifted))\b")
+# Physics, not an exam: "a test charge is moved to 2/3 of the distance".
+_NOT_AN_EXAM = re.compile(r"\btest (charge|particle|mass|body|point|tube|circuit)s?\b")
 
 
 def _plan_change(text: str, today: date) -> Route | None:
     # "test me", "mock test": a quiz. And a physics question ("a test charge
     # of 2.5 C is placed...") is not about anyone's exam.
-    if _QUIZ_WORDS.search(text) or not _OWN.search(text):
+    if _QUIZ_WORDS.search(text) or _NOT_AN_EXAM.search(text) or not _OWN.search(text):
         return None
     if _REMOVE.search(text):
         words, kind = _exam_words(text)
@@ -157,7 +160,8 @@ _RULES: list[tuple[Intent, re.Pattern]] = [
         r"what('?s| is) (on |in )?(my plan|today|for today)|what('?s| is) next|"
         r"(show|open|see) (me )?(my )?(study )?plan|study plan)\b")),
     (Intent.progress, re.compile(
-        r"\b(how am i doing|how('?m| am) i (doing|going|performing)|my (progress|scores?|marks|results|"
+        r"\b(how am i doing|how('?m| am) i (doing|going|performing)|"
+        r"am i doing (well|ok|okay|good|fine|badly|alright)|my (progress|scores?|marks|results|"
         r"weak (topics|areas|spots|chapters)|strengths|weaknesses)|what am i (weak|bad|good|strong) (at|in)|"
         r"(where|what) (do|should) i (need to )?improve|(show|see) (me )?(my )?progress|"
         r"weak (topics|areas|spots)|how (good|well) (am i|do i know))\b")),

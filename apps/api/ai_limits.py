@@ -89,6 +89,12 @@ def _at(moment: datetime) -> str:
     return moment.astimezone(INDIA).strftime("%H:%M")
 
 
+def _refused(student_id: uuid.UUID, which: str, kind: str) -> None:
+    from apps.api.observability import LimitRefusal, record
+
+    record(LimitRefusal(student_id=student_id, which=which, kind=kind))
+
+
 def reserve(db, student_id: uuid.UUID, kind: str, settings) -> uuid.UUID:
     """Check the limits; if there is room, record the request and return its
     row. HTTPException 429 if not."""
@@ -107,6 +113,7 @@ def reserve(db, student_id: uuid.UUID, kind: str, settings) -> uuid.UUID:
             .order_by(AiUsage.created_at)
         ).all()
         if len(times) >= limit:
+            _refused(student_id, "hour" if window == timedelta(hours=1) else "day", kind)
             # Room again once the oldest that counts falls out of the window.
             free_at = times[len(times) - limit] + window
             raise HTTPException(status_code=429, detail=(
@@ -119,6 +126,7 @@ def reserve(db, student_id: uuid.UUID, kind: str, settings) -> uuid.UUID:
         spent = db.scalar(select(func.coalesce(func.sum(AiUsage.cost_usd), 0.0))
                           .where(AiUsage.created_at >= start))
         if spent >= settings.ai_daily_budget_usd:
+            _refused(student_id, "budget", kind)
             log.warning("Daily AI budget of $%.2f reached ($%.3f spent)",
                         settings.ai_daily_budget_usd, spent)
             raise HTTPException(status_code=429, detail=(

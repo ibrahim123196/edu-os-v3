@@ -40,5 +40,11 @@ def route_message(payload: Message, db: Session = Depends(get_db)):
 
         return get_llm()
 
-    return assistant_service.handle(db, student_id, payload.message.strip(),
-                                    get_llm=llm, charge=charge)
+    out = assistant_service.handle(db, student_id, payload.message.strip(),
+                                   get_llm=llm, charge=charge)
+    # How it was routed, for the admin page (never the message itself).
+    from apps.api.observability import RouteLog, record
+
+    record(RouteLog(student_id=student_id, intent=out["intent"], source=out["source"],
+                    cue=(out.get("cue") or "")[:80] or None, action=out["action"]["kind"]))
+    return out

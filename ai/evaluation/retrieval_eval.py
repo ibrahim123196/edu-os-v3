@@ -17,6 +17,11 @@ cover, and the model will then answer it.
 Usage:
     python -m ai.evaluation.retrieval_eval ai/evaluation/datasets/sample.jsonl
     python -m ai.evaluation.retrieval_eval <dataset> --messy
+    python -m ai.evaluation.retrieval_eval <dataset> --save
+
+--save keeps the run in content/eval_results/ and compares it with the
+last one saved for the same dataset, so a change to chunking, the
+embedding model or the reranker shows up as a number that moved.
 
 --messy also asks every question the way students type them, with words a
 textbook never contains ("explain ... in simple words", "... really").
@@ -170,6 +175,46 @@ def evaluate(dataset: Path, k: int = 5, phrase=lambda q: q) -> dict:
     }
 
 
+RESULTS = Path(__file__).resolve().parents[2] / "content" / "eval_results"
+
+
+def compare(before: dict, after: dict) -> list[str]:
+    """What moved between two saved runs, in words."""
+    lines = []
+    recall = next(k for k in after if k.startswith("recall@"))
+    for key, label in ((recall, recall), ("mrr", "MRR")):
+        a, b = before.get(key), after.get(key)
+        if a is not None and b is not None:
+            move = "same" if a == b else ("better" if b > a else "WORSE")
+            lines.append(f"  {label:<10} {a} -> {b}  ({move})")
+    for key, label, good in (("correctly_abstained", "abstained right", "up"),
+                             ("wrongly_abstained", "abstained wrongly", "down")):
+        a = before.get("at_threshold", {}).get(key)
+        b = after.get("at_threshold", {}).get(key)
+        if a and b:
+            na, nb = int(a.split("/")[0]), int(b.split("/")[0])
+            better = nb > na if good == "up" else nb < na
+            move = "same" if na == nb else ("better" if better else "WORSE")
+            lines.append(f"  {label:<18} {a} -> {b}  ({move})")
+    if before.get("config") != after.get("config"):
+        lines.append(f"  settings changed: {before.get('config')} -> {after.get('config')}")
+    return lines
+
+
+def save(report: dict, rows: list, dataset: Path) -> None:
+    from datetime import datetime
+
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    previous = sorted(RESULTS.glob(f"retrieval-{dataset.stem}-*.json"))
+    out = RESULTS / f"retrieval-{dataset.stem}-{datetime.now():%Y-%m-%d-%H%M}.json"
+    out.write_text(json.dumps({**report, "rows": rows}, indent=2), encoding="utf-8")
+    print(f"\nSaved to {out}")
+    if previous:
+        before = json.loads(previous[-1].read_text(encoding="utf-8"))
+        print(f"Compared with {previous[-1].name}:")
+        print("\n".join(compare(before, report)) or "  nothing to compare")
+
+
 def main() -> int:
     if len(sys.argv) < 2:
         print(__doc__)
@@ -207,6 +252,8 @@ def main() -> int:
         "answerable_min. If they overlap, similarity alone cannot separate "
         "them and the abstention decision needs another signal."
     )
+    if "--save" in sys.argv[2:]:
+        save(report, rows, path)
     return 0
 
 

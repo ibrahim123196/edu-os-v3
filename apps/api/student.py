@@ -26,6 +26,7 @@ from contextvars import ContextVar
 from datetime import datetime
 
 from sqlalchemy import (
+    Boolean,
     DateTime,
     Float,
     ForeignKey,
@@ -92,6 +93,10 @@ class Student(Base):
     email: Mapped[str | None] = mapped_column(String(320))
     password_hash: Mapped[str | None] = mapped_column(String(300))
     last_login_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # Can open the admin page (Milestone 8). Given with
+    # `python -m scripts.accounts admin --email ...`; never by signing up.
+    is_admin: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False,
+                                           server_default="false")
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )

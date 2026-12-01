@@ -304,6 +304,22 @@
   .door-card .row > * { flex: 0 0 auto; }
   .door-card .via { color: var(--muted); font-size: 12px; margin-top: 6px; }
 
+  /* Milestone 8: the admin page. */
+  .admin-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                 gap: 10px; margin-top: 8px; }
+  .admin-tile { border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; }
+  .admin-tile .big { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .admin-tile .small { font-size: 12px; color: var(--muted); }
+  .admin-tile.warn { border-color: var(--warn); background: var(--warn-wash); }
+  table.admin { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.admin th, table.admin td { text-align: left; padding: 5px 8px;
+                                   border-bottom: 1px solid var(--line); }
+  table.admin th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  table.admin td.n, table.admin th.n { text-align: right; font-variant-numeric: tabular-nums;
+                                       white-space: nowrap; }
+  .bar { display: inline-block; height: 8px; background: var(--focus); border-radius: 2px;
+         vertical-align: middle; margin-right: 6px; }
+
   /* Milestone 6: the plan as a month calendar. */
   .cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px;
               margin-bottom: 8px; }
@@ -801,6 +817,7 @@
       <button id="tabQuiz">Practise</button>
       <button id="tabPlan">Plan</button>
       <button id="tabProgress">Progress</button>
+      <button id="tabAdmin" hidden>Admin</button>
     </div>
 
     <div id="askMode">
@@ -1093,6 +1110,21 @@
       </section>
       <section class="panel" id="progressChapters"></section>
     </div>
+
+    <!-- Milestone 8: what EduOS did and spent. Admins only. -->
+    <div id="adminMode" hidden>
+      <section class="panel">
+        <div class="cal-head"><h2 style="margin:0">Admin</h2>
+          <button class="quiet" id="adminRefresh">Refresh</button></div>
+        <p class="hint" id="adminWhen"></p>
+        <div class="admin-tiles" id="adminTiles"></div>
+      </section>
+      <section class="panel"><h2>AI spending, last 14 days</h2><div id="adminSpend"></div></section>
+      <section class="panel"><h2>Students, last 7 days</h2><div id="adminStudents"></div></section>
+      <section class="panel"><h2>Answers and quizzes, last 7 days</h2><div id="adminAnswers"></div></section>
+      <section class="panel"><h2>How messages were routed, last 7 days</h2><div id="adminRouting"></div></section>
+      <section class="panel"><h2>Waiting for you</h2><div id="adminWaiting"></div></section>
+    </div>
   </div>
 </div>
 
@@ -1143,6 +1175,7 @@ async function checkLogin() {
       return;
     }
     $('account').hidden = false;
+    $('tabAdmin').hidden = !me.is_admin;
     $('account').innerHTML =
       `Logged in as <strong>${escapeHtml(me.name)}</strong>` +
       (me.is_test ? '<span class="test-tag">testing account</span>' : '') +
@@ -2021,11 +2054,99 @@ $('tabAsk').addEventListener('click', () => switchMode('ask'));
 $('tabQuiz').addEventListener('click', () => switchMode('quiz'));
 $('tabProgress').addEventListener('click', () => switchMode('progress'));
 $('tabPlan').addEventListener('click', () => switchMode('plan'));
+$('tabAdmin').addEventListener('click', () => switchMode('admin'));
+$('adminRefresh').addEventListener('click', () => loadAdmin());
+
+/* -------------------------------------------------------- admin (M8) */
+const usd = (n) => `$${(n || 0).toFixed(n >= 1 ? 2 : 3)}`;
+const secs = (ms) => (ms == null ? '–' : `${(ms / 1000).toFixed(1)} s`);
+const pct = (a, b) => (b ? `${Math.round((100 * a) / b)}%` : '–');
+
+function table(head, rows) {
+  if (!rows.length) return '<p class="hint">Nothing yet.</p>';
+  const th = head.map(([h, n]) => `<th${n ? ' class="n"' : ''}>${escapeHtml(h)}</th>`).join('');
+  const tr = rows.map((r) => `<tr>${r.map((c, i) =>
+    `<td${head[i][1] ? ' class="n"' : ''}>${c}</td>`).join('')}</tr>`).join('');
+  return `<table class="admin"><tr>${th}</tr>${tr}</table>`;
+}
+
+function tile(big, small, warn = false) {
+  return `<div class="admin-tile${warn ? ' warn' : ''}"><div class="big">${big}</div>
+    <div class="small">${small}</div></div>`;
+}
+
+async function loadAdmin() {
+  let d;
+  try {
+    d = await api('/admin/overview');
+  } catch (err) {
+    $('adminTiles').innerHTML = `<p class="hint">${escapeHtml(err.message)}</p>`;
+    return;
+  }
+  const s = d.spend;
+  const refusals = d.limits.refusals.reduce((t, r) => t + r.times, 0);
+  const waiting = d.waiting.answer_reports + d.waiting.question_flags;
+  $('adminWhen').textContent = `As of ${new Date(d.generated_at).toLocaleString()}. Days are India's days.`;
+  $('adminTiles').innerHTML =
+    tile(usd(s.today_usd), `spent today of ${usd(s.budget_usd)} a day`, s.today_usd >= 0.8 * s.budget_usd) +
+    tile(d.students.logged_in, `logged in this week · ${d.students.accounts} accounts`) +
+    tile(d.answers.answers, `tutor answers this week`) +
+    tile(secs(d.answers.median_ms), `typical answer time (slowest 5%: ${secs(d.answers.p95_ms)})`) +
+    tile(refusals, 'times a limit stopped a student this week', refusals > 0) +
+    tile(waiting, 'reports waiting for you', waiting > 0);
+
+  const top = Math.max(...s.days.map((x) => x.cost_usd), 0.0001);
+  $('adminSpend').innerHTML = table(
+    [['Day'], ['Requests', 1], ['Model calls', 1], ['Cost', 1]],
+    s.days.map((x) => [niceDate(x.day, { weekday: 'short', day: 'numeric', month: 'short' }),
+      x.requests, x.calls,
+      `<span class="bar" style="width:${Math.round(80 * x.cost_usd / top)}px"></span>${usd(x.cost_usd)}${x.unpriced ? ' *' : ''}`]))
+    + (s.days.some((x) => x.unpriced) ? '<p class="hint">* includes a model with no price in the table, so its cost is missing.</p>' : '')
+    + `<p class="hint" style="margin-top:10px">This week by kind: ${s.by_kind.map((k) =>
+      `${escapeHtml(k.kind)} ${k.requests} (${usd(k.cost_usd)})`).join(' · ') || 'nothing'}.</p>`;
+
+  $('adminStudents').innerHTML =
+    `<p class="hint">${d.students.new} new account${d.students.new === 1 ? '' : 's'} this week. Limits: ${d.limits.per_hour} an hour, ${d.limits.per_day} a day.${
+      d.limits.refusals.length ? ' Stopped by: ' + d.limits.refusals.map((r) =>
+        `${r.which === 'budget' ? 'the daily budget' : `the ${r.which} limit`} ${r.times}× (${r.students} student${r.students === 1 ? '' : 's'})`).join(', ') + '.' : ''}</p>`
+    + table([['Student'], ['Email'], ['AI requests', 1], ['Cost', 1], ['Quiz answers', 1]],
+      d.students.top.map((t) => [escapeHtml(t.name), escapeHtml(t.email || '–'), t.requests,
+        usd(t.cost_usd), t.answers]));
+
+  const a = d.answers;
+  const q = d.quizzes;
+  $('adminAnswers').innerHTML = table([['What'], ['This week', 1]], [
+    ['Tutor answers', a.answers],
+    ['…of which EduOS said the textbook does not cover it', `${a.abstained} (${pct(a.abstained, a.answers)})`],
+    ['Full lessons started', a.lessons],
+    ['Work it out started', a.work_it_out],
+    ['Quiz answers', `${q.answers} by ${q.students} student${q.students === 1 ? '' : 's'}`],
+    ['Quiz answers right', q.right == null ? '–' : `${Math.round(q.right * 100)}%`],
+  ]) + (a.slowest.length ? `<p class="hint" style="margin-top:10px">Slowest answers: ${a.slowest.map((x) =>
+    `${secs(x.ms)} (${escapeHtml(x.name)}, ${new Date(x.at).toLocaleString()})`).join('; ')}.</p>` : '');
+
+  const total = d.routing.reduce((t, r) => t + r.messages, 0);
+  const names = { ask: 'Question → answer', lesson: 'Full lesson', work_it_out: 'Work it out',
+    plan_today: "Today's plan", calendar: 'Calendar', progress: 'Progress', plan_change: 'Plan change' };
+  const how = { rule: 'phrase rule (free)', ai: 'AI check', default: 'no rule matched (free)' };
+  $('adminRouting').innerHTML = table([['Went to'], ['Decided by'], ['Messages', 1], ['Share', 1]],
+    d.routing.map((r) => [names[r.intent] || escapeHtml(r.intent), how[r.source] || r.source,
+      r.messages, pct(r.messages, total)]));
+
+  const w = d.waiting;
+  $('adminWaiting').innerHTML = table([['What'], ['Waiting', 1], ['How to review']], [
+    ['Tutor answers reported as wrong', w.answer_reports, '<code>python -m scripts.review_answers</code>'],
+    ['Quiz questions flagged', w.question_flags, '<code>python -m scripts.review_flags</code>'],
+    ['Uploads that failed (30 days)', w.failed_uploads, 'shown to the student; check the server log'],
+  ]);
+}
 
 async function switchMode(mode) {
-  for (const m of ['ask', 'quiz', 'plan', 'progress']) {
+  for (const m of ['ask', 'quiz', 'plan', 'progress', 'admin']) {
     $(`${m}Mode`).hidden = m !== mode;
   }
+  $('tabAdmin').classList.toggle('on', mode === 'admin');
+  if (mode === 'admin') loadAdmin();
   $('tabPlan').classList.toggle('on', mode === 'plan');
   $('tabAsk').classList.toggle('on', mode === 'ask');
   $('tabQuiz').classList.toggle('on', mode === 'quiz');

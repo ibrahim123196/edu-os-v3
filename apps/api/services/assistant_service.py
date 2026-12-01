@@ -59,8 +59,8 @@ def _say(intent: Intent, found: Route, text: str, tab: str | None = None) -> dic
 
 
 def _out(intent: Intent, found: Route, action: dict, understood: str = "") -> dict:
-    return {"intent": intent.value, "source": found.source, "understood": understood,
-            "action": action}
+    return {"intent": intent.value, "source": found.source, "cue": found.cue,
+            "understood": understood, "action": action}
 
 
 # --- cards ----------------------------------------------------------------------

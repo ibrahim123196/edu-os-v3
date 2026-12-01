@@ -1,0 +1,110 @@
+# Milestone 8: where each message should go. One case per line.
+# intent: ask, lesson, work_it_out, plan_today, calendar, progress, plan_change;
+# change (plan_change only): add_exam, move_exam, remove_exam, set_minutes.
+# Some are hard on purpose: the rules send them to the AI check, which is
+# fine -- what must never happen is a message going to plan_change wrongly.
+{"message": "what is capacitance", "intent": "ask"}
+{"message": "why is the electric field zero inside a conductor?", "intent": "ask"}
+{"message": "explain gauss law", "intent": "ask"}
+{"message": "what is the SI unit of electric flux", "intent": "ask"}
+{"message": "define drift velocity", "intent": "ask"}
+{"message": "difference between emf and terminal voltage", "intent": "ask"}
+{"message": "what is a test charge", "intent": "ask"}
+{"message": "how does a capacitor store energy", "intent": "ask"}
+{"message": "state coulombs law", "intent": "ask"}
+{"message": "is electric potential a scalar or vector", "intent": "ask"}
+{"message": "what is meant by dielectric constant", "intent": "ask"}
+{"message": "a test charge of 2 uC is placed 10 cm from a charge of 5 uC. find the force", "intent": "ask"}
+{"message": "a bulb of 60 W runs for 5 hours. how much energy does it use", "intent": "ask"}
+{"message": "what happens to capacitance when plates move apart", "intent": "ask"}
+{"message": "explain kirchhoff's rules in simple words", "intent": "ask"}
+{"message": "what is resistivity really", "intent": "ask"}
+{"message": "can you explain that more simply", "intent": "ask"}
+{"message": "give me an example", "intent": "ask"}
+{"message": "what about a spherical shell?", "intent": "ask"}
+{"message": "and the formula?", "intent": "ask"}
+{"message": "why?", "intent": "ask"}
+{"message": "what is the work done in moving a charge on an equipotential surface", "intent": "ask"}
+{"message": "teach me electric potential", "intent": "ask"}
+{"message": "quiz me on capacitors", "intent": "ask"}
+{"message": "test me on chapter 2", "intent": "ask"}
+{"message": "revise coulomb's law", "intent": "ask"}
+{"message": "practice questions on ohm's law", "intent": "ask"}
+{"message": "what is current density", "intent": "ask"}
+{"message": "how is the 15-12 rule used", "intent": "ask"}
+{"message": "what is the sun's electric field on monday", "intent": "ask"}
+{"message": "explain superposition principle", "intent": "ask"}
+{"message": "what is an electric dipole moment", "intent": "ask"}
+{"message": "what are the limitations of ohm's law", "intent": "ask"}
+{"message": "hi", "intent": "ask"}
+{"message": "thanks!", "intent": "ask"}
+{"message": "ok got it", "intent": "ask"}
+{"message": "why do we use a potentiometer instead of a voltmeter", "intent": "ask"}
+{"message": "what is meant by internal resistance of a cell", "intent": "ask"}
+{"message": "give me a full lesson on capacitance", "intent": "lesson"}
+{"message": "lesson on gauss's law", "intent": "lesson"}
+{"message": "teach me a lesson about electric dipoles", "intent": "lesson"}
+{"message": "can i get a complete lesson on kirchhoff's laws", "intent": "lesson"}
+{"message": "full lesson: electric potential energy", "intent": "lesson"}
+{"message": "show me the whole lesson for drift velocity", "intent": "lesson"}
+{"message": "help me solve this: two charges of 2 uC are 3 m apart, find the force", "intent": "work_it_out"}
+{"message": "can you walk me through this problem? a 4 uF capacitor is charged to 12 V", "intent": "work_it_out"}
+{"message": "how do i solve this numerical: find the equivalent resistance of 3 ohm and 6 ohm in parallel", "intent": "work_it_out"}
+{"message": "guide me through this question on a wheatstone bridge", "intent": "work_it_out"}
+{"message": "work it out with me: a wire of resistance 10 ohm is stretched to twice its length", "intent": "work_it_out"}
+{"message": "help me with this problem please, three capacitors in series", "intent": "work_it_out"}
+{"message": "solve this with me: electric field on the axis of a dipole", "intent": "work_it_out"}
+{"message": "what should i study today", "intent": "plan_today"}
+{"message": "What do I do next?", "intent": "plan_today"}
+{"message": "show my plan", "intent": "plan_today"}
+{"message": "today's plan", "intent": "plan_today"}
+{"message": "what's on my plan today", "intent": "plan_today"}
+{"message": "what should i revise now", "intent": "plan_today"}
+{"message": "open my study plan", "intent": "plan_today"}
+{"message": "what can i work on today", "intent": "plan_today"}
+{"message": "plan for today?", "intent": "plan_today"}
+{"message": "what's next", "intent": "plan_today"}
+{"message": "what's planned for next week", "intent": "calendar"}
+{"message": "show me the calendar", "intent": "calendar"}
+{"message": "my schedule for the month", "intent": "calendar"}
+{"message": "what is coming up", "intent": "calendar"}
+{"message": "plan for this week", "intent": "calendar"}
+{"message": "next week's schedule", "intent": "calendar"}
+{"message": "how am i doing", "intent": "progress"}
+{"message": "how am I doing in electrostatics?", "intent": "progress"}
+{"message": "what am i weak at", "intent": "progress"}
+{"message": "show my progress", "intent": "progress"}
+{"message": "my weak topics", "intent": "progress"}
+{"message": "my scores", "intent": "progress"}
+{"message": "where do i need to improve", "intent": "progress"}
+{"message": "how well do i know capacitance", "intent": "progress"}
+{"message": "how am i going in current electricity", "intent": "progress"}
+{"message": "what are my weaknesses", "intent": "progress"}
+{"message": "am i ready for my exam?", "intent": "progress"}
+{"message": "am i doing well in physics", "intent": "progress"}
+{"message": "my physics exam is on 15 dec", "intent": "plan_change", "change": "add_exam"}
+{"message": "I have a chemistry test on 3rd December", "intent": "plan_change", "change": "add_exam"}
+{"message": "add exam physics boards on 2027-03-01", "intent": "plan_change", "change": "add_exam"}
+{"message": "my maths paper is on 10/01", "intent": "plan_change", "change": "add_exam"}
+{"message": "i've got a unit test on friday", "intent": "plan_change", "change": "add_exam"}
+{"message": "my pre-boards are in 3 weeks", "intent": "plan_change", "change": "add_exam"}
+{"message": "our class test is on monday", "intent": "plan_change", "change": "add_exam"}
+{"message": "new exam: biology mid-term on jan 20", "intent": "plan_change", "change": "add_exam"}
+{"message": "my physics exam has been postponed to 20 december", "intent": "plan_change", "change": "move_exam"}
+{"message": "reschedule the chemistry exam to jan 5", "intent": "plan_change", "change": "move_exam"}
+{"message": "the maths test got moved to 12/12", "intent": "plan_change", "change": "move_exam"}
+{"message": "my mid-term is now on 18 dec", "intent": "plan_change", "change": "move_exam"}
+{"message": "remove my chemistry exam", "intent": "plan_change", "change": "remove_exam"}
+{"message": "my maths test got cancelled", "intent": "plan_change", "change": "remove_exam"}
+{"message": "delete the unit test from my plan", "intent": "plan_change", "change": "remove_exam"}
+{"message": "cancel my biology exam", "intent": "plan_change", "change": "remove_exam"}
+{"message": "i can study 90 minutes on weekdays", "intent": "plan_change", "change": "set_minutes"}
+{"message": "I can only study 2 hours on saturday", "intent": "plan_change", "change": "set_minutes"}
+{"message": "set my study time to 1.5 hours a day", "intent": "plan_change", "change": "set_minutes"}
+{"message": "i want to study an hour and a half on weekends", "intent": "plan_change", "change": "set_minutes"}
+{"message": "i can study 45 mins", "intent": "plan_change", "change": "set_minutes"}
+{"message": "change my study time to 30 minutes every day", "intent": "plan_change", "change": "set_minutes"}
+{"message": "i have exams starting the fifteenth of next month", "intent": "plan_change", "change": "add_exam"}
+{"message": "my exam got pushed back a week", "intent": "plan_change", "change": "move_exam"}
+{"message": "a test charge is moved to 2/3 of the distance between the plates. find the work done", "intent": "ask"}
+{"message": "the test circuit got moved to 12/12 in the lab manual, why?", "intent": "ask"}
