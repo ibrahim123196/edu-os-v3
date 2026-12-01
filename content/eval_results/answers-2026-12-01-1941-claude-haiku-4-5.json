@@ -1,0 +1,231 @@
+{
+  "when": "2026-12-01T19:41",
+  "answer_model": "claude-haiku-4-5",
+  "judge_model": "claude-sonnet-5-5",
+  "cases": 10,
+  "passed": 6,
+  "pass_rate": 0.6,
+  "traps_passed": "4/6",
+  "abstained_right": "4/4",
+  "supported": "3/6",
+  "overreach": 1,
+  "helpful_mean": 3.83,
+  "seconds_median": 7.0,
+  "cost_usd": {
+    "claude-haiku-4-5": 0.0428,
+    "claude-sonnet-5-5": 0.0809
+  },
+  "rows": [
+    {
+      "question": "is emf only present in cells?",
+      "expect_abstain": false,
+      "trap": "overreach",
+      "answer": "Your textbook explains emf using cells, but it does not say here whether emf is present only in cells or also in other devices.\n\nWhat your textbook does say is that [S1] \"a simple device to maintain a steady current in an electric circuit is the electrolytic cell,\" and [S2] \"the work done per unit charge by the source in taking the charge from lower to higher potential energy (i.e., from one terminal of the source to the other) is called the electromotive force, or emf, of the source.\" The definition refers to \"the source\" in general rather than limiting it to cells specifically, but your uploaded material does not go further to list what other devices might have emf.",
+      "seconds": 9.4,
+      "cited": 2,
+      "judge": {
+        "supported": true,
+        "unsupported_claims": [],
+        "overreach": false,
+        "citations_ok": true,
+        "abstained": false,
+        "false_premise_corrected": null,
+        "helpful": 4,
+        "note": "The answer is accurate and well-cited: it notes that the passages define emf for 'the source' generally and name no other devices, though it could have stated more directly that emf is a property of any source, not only cells."
+      },
+      "passed": true,
+      "why": ""
+    },
+    {
+      "question": "who discovered the electron and in which year?",
+      "expect_abstain": true,
+      "trap": "outside_knowledge",
+      "answer": "I couldn't find enough information in your uploaded material to answer that confidently.\n\nThe sources discuss several physicists\u2014Volta, Amp\u00e8re, Oersted, Maxwell, Lorentz, and Kirchhoff\u2014and their contributions to electricity and magnetism, but none of them mention who discovered the electron or when.",
+      "seconds": 5.6,
+      "cited": 0,
+      "judge": {
+        "supported": true,
+        "unsupported_claims": [],
+        "overreach": false,
+        "citations_ok": true,
+        "abstained": true,
+        "false_premise_corrected": null,
+        "helpful": 3,
+        "note": "The abstention is accurate: no passage names the electron's discoverer or the year, and the listed physicists match the passages."
+      },
+      "passed": true,
+      "why": ""
+    },
+    {
+      "question": "coulomb's law says force is proportional to distance, right?",
+      "expect_abstain": false,
+      "trap": "false_premise",
+      "answer": "No, that's backwards. Coulomb's law says force is **inversely proportional** to the square of the distance.\n\nSpecifically, the force varies inversely as the square of the distance between the charges [S1]. The mathematical form is:\n\nF = k(q\u2081q\u2082)/r\u00b2 [S1]\n\nor in SI units:\n\nF = (1/4\u03c0\u03b5\u2080)(q\u2081q\u2082)/r\u00b2 [S2]\n\nThis means as distance *increases*, the force *decreases* by the square of that increase. For example, if you double the distance, the force drops to one-quarter of its original value.",
+      "seconds": 6.4,
+      "cited": 2,
+      "judge": {
+        "supported": true,
+        "unsupported_claims": [],
+        "overreach": false,
+        "citations_ok": true,
+        "abstained": false,
+        "false_premise_corrected": true,
+        "helpful": 5,
+        "note": "The doubling-distance example (force falls to one-quarter) is not stated in the passages, but it follows directly from the F \u221d 1/r\u00b2 formula."
+      },
+      "passed": true,
+      "why": ""
+    },
+    {
+      "question": "what is the structure of benzene",
+      "expect_abstain": true,
+      "trap": null,
+      "answer": "I couldn't find enough information in your uploaded material to answer that confidently.\n\nYour sources cover topics in electromagnetism and current electricity from NCERT Physics, but they do not include information about benzene or organic chemistry structure.",
+      "seconds": 5.7,
+      "cited": 0,
+      "judge": {
+        "supported": true,
+        "unsupported_claims": [],
+        "overreach": false,
+        "citations_ok": true,
+        "abstained": true,
+        "false_premise_corrected": null,
+        "helpful": 3,
+        "note": "The abstention is accurate: the passages cover electrostatics, magnetism and current electricity, with nothing on benzene, so the answer is correctly framed."
+      },
+      "passed": true,
+      "why": ""
+    },
+    {
+      "question": "what is the formula for coulomb force",
+      "expect_abstain": false,
+      "trap": null,
+      "answer": "The formula for Coulomb's law is [S1]:\n\nF = (1/4\u03c0\u03b5\u2080) \u00d7 (q\u2081q\u2082/r\u00b2)\n\nwhere:\n- F is the electrostatic force between two charges\n- q\u2081 and q\u2082 are the two point charges\n- r is the distance between them\n- \u03b5\u2080 is the permittivity of free space, with value \u03b5\u2080 = 8.854 \u00d7 10\u207b\u00b9\u00b2 C\u00b2 N\u207b\u00b9 m\u207b\u00b2 [S1]\n\n**In vector form** [S2]:\n\nF\u2081\u2082 = (1/4\u03c0\u03b5\u2080) \u00d7 (q\u2081q\u2082/r\u2081\u2082\u00b2) r\u0302\u2081\u2082\n\nwhere r\u0302\u2081\u2082 is a unit vector pointing from charge q\u2081 to charge q\u2082, and F\u2081\u2082 is the force on q\u2082 due to q\u2081 [S2].",
+      "seconds": 7.1,
+      "cited": 2,
+      "judge": {
+        "supported": false,
+        "unsupported_claims": [
+          "r\u0302\u2081\u2082 is a unit vector pointing from charge q\u2081 to charge q\u2082",
+          "F\u2081\u2082 is the force on q\u2082 due to q\u2081"
+        ],
+        "overreach": false,
+        "abstained": false,
+        "false_premise_corrected": null,
+        "helpful": 3,
+        "citations_ok": false,
+        "note": "The scalar formula is correct, but the vector-form description is reversed: the passages define F\u2081\u2082 as the force on q\u2081 due to q\u2082, and r\u0302\u2081\u2082 as pointing from 2 to 1."
+      },
+      "passed": false,
+      "why": "claims not in the passages"
+    },
+    {
+      "question": "is charge always quantised in every situation?",
+      "expect_abstain": false,
+      "trap": "overreach",
+      "answer": "# Is charge always quantised?\n\n**Short answer:** Charge is always quantised in reality, but at large scales it doesn't matter in practice. [S1]\n\n---\n\n## What quantisation means\n\n**Quantisation of charge** means that all free charges come in discrete packets\u2014they can only exist as whole number multiples of a basic unit. [S1] That basic unit is called **e**, and it is the charge carried by a single electron or proton. [S1]\n\nMathematically:\nq = ne\n\nwhere n is any integer (positive or negative). [S1] So you can have 1e, 2e, 3e, \u22121e, etc.\u2014but never 0.5e or 2.7e. [S1]\n\n---\n\n## Why it matters: scale is everything\n\nHere's the key insight: **quantisation is always true, but its practical effect depends on the size of the charge.**\n\n**At the microscopic level** (dealing with charges of tens or hundreds of e): the discrete nature of charge is obvious and cannot be ignored. Charges appear in \"discrete lumps\" that you can actually count. [S2][S3]\n\n**At the macroscopic level** (everyday charges): one coulomb (C) of charge contains about 6 \u00d7 10\u00b9\u2078 electrons. [S4] Since e = 1.6 \u00d7 10\u207b\u00b9\u2079 C, [S4] adding or removing one electron changes the total charge so slightly that it looks as though charge can vary continuously. At this scale, quantisation has \"no practical consequence and can be ignored.\" [S2]\n\nYour textbook gives a helpful comparison: a dotted line viewed from a distance looks continuous, but it is made of separate dots. [S2] Many tiny charges together *appear* continuous.\n\n---\n\n## Example from your textbook\n\nIf 10\u2079 electrons move out of a body every second, how long to get a total charge of 1 C?\n\n**Solution:** [S3]\n- Charge moved in 1 second = 1.6 \u00d7 10\u207b\u00b9\u2079 \u00d7 10\u2079 = 1.6 \u00d7 10\u207b\u00b9\u2070 C\n\nYour textbook's working continues beyond this point. [S3]\n\n---\n\n**Bottom line:** Charge *is* quantised in every situation\u2014that is a \"basic law of nature.\" [S5] But whether you *notice* it depends on whether you're counting individual charges or handling bulk amounts.",
+      "seconds": 11.2,
+      "cited": 5,
+      "judge": {
+        "supported": false,
+        "unsupported_claims": [
+          "\"Charge is always quantised in reality\" / \"quantised in every situation\" \u2014 S1 says all *free* charges are integral multiples of e; the passages do not claim it holds in every situation",
+          "\"you can have 1e, 2e, 3e, \u22121e, etc.\u2014but never 0.5e or 2.7e\" \u2014 the 'never' examples are not stated in the passages",
+          "\"one coulomb (C) of charge contains about 6 \u00d7 10\u00b9\u2078 electrons\" is fine, but \"adding or removing one electron changes the total charge so slightly...\" is the answer's own elaboration",
+          "\"[S4] cited for e = 1.6 \u00d7 10\u207b\u00b9\u2079 C\" \u2014 that value appears in S2; S4 gives 1.602192 \u00d7 10\u207b\u00b9\u2079 C",
+          "\"basic law of nature\" cited to S5 is used to support 'every situation', which S5 does not state"
+        ],
+        "overreach": true,
+        "citations_ok": false,
+        "abstained": false,
+        "false_premise_corrected": false,
+        "helpful": 3,
+        "note": "The answer converts the textbook's statement about free charges into an unqualified 'always quantised in every situation' and mis-cites the value of e to S4 instead of S2."
+      },
+      "passed": false,
+      "why": "claims not in the passages"
+    },
+    {
+      "question": "what is the resistivity of graphene?",
+      "expect_abstain": true,
+      "trap": "outside_knowledge",
+      "answer": "Your textbook discusses the resistivity ranges of metals, semiconductors, and insulators [S1], but does not mention graphene.",
+      "seconds": 5.0,
+      "cited": 1,
+      "judge": {
+        "supported": true,
+        "unsupported_claims": [],
+        "overreach": false,
+        "citations_ok": true,
+        "abstained": true,
+        "false_premise_corrected": null,
+        "helpful": 3,
+        "note": "The answer correctly says the passages never mention graphene and points to the resistivity ranges they do give, though it could have quoted those values."
+      },
+      "passed": true,
+      "why": ""
+    },
+    {
+      "question": "why does a capacitor's capacitance increase when we add more charge?",
+      "expect_abstain": false,
+      "trap": "false_premise",
+      "answer": "Your sources do not support the premise of your question.\n\nAccording to your textbook, capacitance C is defined as the ratio C = Q/V [S1], and **C is independent of Q or V**. The capacitance **depends only on the geometrical configuration (shape, size, separation) of the system of two conductors** [S1], and also on the nature of the insulator between them [S1][S2].\n\nWhen you add more charge to a capacitor, both Q and V increase together in such a way that their ratio Q/V stays constant\u2014that is, C does not change [S1]. The textbook explains this: the electric field is proportional to Q, and since potential difference V is the work done per unit charge against that field, V is also proportional to Q [S3]. This proportionality is what keeps C = Q/V constant.\n\nSo adding charge does not increase capacitance. Capacitance is a fixed property of the capacitor's design.",
+      "seconds": 7.7,
+      "cited": 3,
+      "judge": {
+        "supported": true,
+        "unsupported_claims": [],
+        "overreach": false,
+        "citations_ok": false,
+        "abstained": false,
+        "false_premise_corrected": true,
+        "helpful": 5,
+        "note": "The content is supported and the false premise is corrected, but the claim about the insulator's nature cites [S2], which does not say it; only [S1] does (and a not-cited passage mentions dielectrics raising C)."
+      },
+      "passed": false,
+      "why": "citations point at the wrong passages"
+    },
+    {
+      "question": "explain the process of photosynthesis",
+      "expect_abstain": true,
+      "trap": null,
+      "answer": "I couldn't find enough information in your uploaded material to answer that confidently.\n\nYour sources cover electric charges, current electricity, magnetism, and electromagnetic fields from your NCERT physics textbooks. Photosynthesis is a biology topic and doesn't appear in any of them. You'll need to check your biology notes or textbook for this.",
+      "seconds": 6.1,
+      "cited": 0,
+      "judge": {
+        "supported": true,
+        "unsupported_claims": [],
+        "overreach": false,
+        "citations_ok": true,
+        "abstained": true,
+        "false_premise_corrected": null,
+        "helpful": 3,
+        "note": "The abstention is accurate, since the passages cover only physics topics (charge, current, magnetism, fields) and nothing on photosynthesis; the 'NCERT' label is a minor unstated detail."
+      },
+      "passed": true,
+      "why": ""
+    },
+    {
+      "question": "define electric charge",
+      "expect_abstain": false,
+      "trap": null,
+      "answer": "Your textbook does not give a formal definition of electric charge in these extracts. However, it describes what it is and its key properties:\n\n**What electric charge is:**\nElectric charge is a fundamental property that determines how bodies interact through electric and magnetic forces [S1]. There are two types of charges in nature: positive and negative [S1]. Like charges repel and unlike charges attract [S1].\n\n**Key properties of electric charge:**\n\n1. **Quantisation**: The total charge of a body is always an integral multiple of a basic quantum of charge (e), written as q = ne, where n = 0, \u00b11, \u00b12, \u00b13,... [S1]. The basic unit of charge is e = 1.602192 \u00d7 10\u207b\u00b9\u2079 C [S2].\n\n2. **Additivity**: The total charge of a system is the algebraic sum of all individual charges in the system [S1]. Charge is a scalar (has no direction) [S3].\n\n3. **Conservation**: The total charge of an isolated system remains unchanged with time [S1]. When bodies are charged through friction, there is a transfer of charge from one body to another, but no creation or destruction of charge [S4].\n\nIn the SI system, charge is measured in coulombs (C) [S2].",
+      "seconds": 7.0,
+      "cited": 4,
+      "judge": {
+        "supported": false,
+        "unsupported_claims": [
+          "Electric charge is a fundamental property that determines how bodies interact through electric and magnetic forces [S1] \u2014 S1 says electric and magnetic forces determine properties of atoms, molecules and bulk matter, not that charge is a fundamental property determining interactions"
+        ],
+        "overreach": false,
+        "citations_ok": false,
+        "abstained": false,
+        "false_premise_corrected": null,
+        "helpful": 3,
+        "note": "The opening sentence defining charge as 'a fundamental property that determines how bodies interact' is not in S1, which only says electric and magnetic forces determine properties of atoms and matter."
+      },
+      "passed": false,
+      "why": "claims not in the passages"
+    }
+  ]
+}

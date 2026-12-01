@@ -65,6 +65,11 @@ def reset() -> None:
     _usage.clear()
 
 
+def snapshot() -> dict[str, float]:
+    """Cost so far per model, in US dollars; 0 for a model with no price."""
+    return {model: u.cost(model) or 0.0 for model, u in _usage.items()}
+
+
 def summary() -> str:
     """One line per model, then the total. Empty when nothing was called."""
     if not _usage:

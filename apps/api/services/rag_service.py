@@ -392,6 +392,9 @@ def ask(
         # with no citation behind it is the model's opinion.
         misconception=_shown_mix_up(spotted, answer.grounded, pitched),
         pitch=pitched,
+        # Every passage the model was given, cited or not: what the answer
+        # can be checked against (ai/evaluation/answer_eval.py).
+        chunk_ids=[c.chunk_id for c in top],
     )
 
 

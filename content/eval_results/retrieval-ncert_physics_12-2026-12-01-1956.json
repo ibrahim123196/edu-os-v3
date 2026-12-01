@@ -1,0 +1,295 @@
+{
+  "cases": 54,
+  "k": 5,
+  "recall@5": 0.976,
+  "mrr": 0.861,
+  "similarity": {
+    "answerable_mean": 0.8,
+    "answerable_min": 0.662,
+    "unanswerable_mean": 0.606,
+    "unanswerable_max": 0.74
+  },
+  "at_threshold": {
+    "threshold": 0.72,
+    "correctly_abstained": "11/12",
+    "wrongly_abstained": "2/42"
+  },
+  "config": {
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "reranker": "CrossEncoderReranker",
+    "chunk_target_words": 220,
+    "rerank_top_n": 6
+  },
+  "rows": [
+    [
+      "what is the formula for coulomb force",
+      "rank 2",
+      "Page 12  best 0.814"
+    ],
+    [
+      "define electric charge",
+      "rank 1",
+      "Pages 37-38  best 0.725"
+    ],
+    [
+      "what is quantisation of charge",
+      "rank 1",
+      "Page 5  best 0.837"
+    ],
+    [
+      "difference between conductors and insulators",
+      "rank 1",
+      "Page 3  best 0.761"
+    ],
+    [
+      "state the superposition principle for forces between charges",
+      "rank 1",
+      "Pages 11-12  best 0.856"
+    ],
+    [
+      "what is an electric field",
+      "rank 1",
+      "Page 16  best 0.804"
+    ],
+    [
+      "what are electric field lines",
+      "rank 2",
+      "Page 38  best 0.810"
+    ],
+    [
+      "define electric flux",
+      "rank 1",
+      "Page 21  best 0.734"
+    ],
+    [
+      "what is an electric dipole and dipole moment",
+      "rank 2",
+      "Pages 5-6  best 0.813"
+    ],
+    [
+      "torque on a dipole in a uniform electric field",
+      "rank 1",
+      "Page 27  best 0.857"
+    ],
+    [
+      "state gauss law",
+      "rank 1",
+      "Page 30  best 0.682"
+    ],
+    [
+      "electric field due to an infinitely long charged wire",
+      "rank 1",
+      "Page 33  best 0.846"
+    ],
+    [
+      "define electrostatic potential",
+      "rank 3",
+      "Page 32  best 0.761"
+    ],
+    [
+      "potential due to a point charge formula",
+      "rank 2",
+      "Page 6  best 0.781"
+    ],
+    [
+      "what is an equipotential surface",
+      "rank 1",
+      "Pages 9-10  best 0.833"
+    ],
+    [
+      "potential energy of a system of two charges",
+      "rank 1",
+      "Page 12  best 0.814"
+    ],
+    [
+      "why is the electric field zero inside a conductor",
+      "rank 1",
+      "Page 18  best 0.871"
+    ],
+    [
+      "what is dielectric polarisation",
+      "rank 1",
+      "Page 22  best 0.778"
+    ],
+    [
+      "define capacitance",
+      "rank 1",
+      "Page 23  best 0.778"
+    ],
+    [
+      "capacitance of a parallel plate capacitor",
+      "rank 1",
+      "Page 25  best 0.874"
+    ],
+    [
+      "capacitors in series and parallel",
+      "rank 1",
+      "Pages 27-28  best 0.809"
+    ],
+    [
+      "energy stored in a capacitor formula",
+      "rank 1",
+      "Page 30  best 0.855"
+    ],
+    [
+      "define electric current",
+      "rank 1",
+      "Pages 1-2  best 0.748"
+    ],
+    [
+      "state ohms law",
+      "rank 1",
+      "Page 3  best 0.662"
+    ],
+    [
+      "what is drift velocity",
+      "rank 1",
+      "Page 6  best 0.736"
+    ],
+    [
+      "what is mobility of a charge carrier",
+      "rank 1",
+      "Page 8  best 0.796"
+    ],
+    [
+      "limitations of ohms law",
+      "rank 1",
+      "Page 9  best 0.738"
+    ],
+    [
+      "how does resistivity vary with temperature",
+      "rank 1",
+      "Pages 10-11  best 0.852"
+    ],
+    [
+      "formula for electrical power dissipated in a resistor",
+      "rank 1",
+      "Page 13  best 0.850"
+    ],
+    [
+      "what is internal resistance of a cell",
+      "rank 1",
+      "Page 14  best 0.772"
+    ],
+    [
+      "cells connected in series and parallel",
+      "rank 1",
+      "Page 15  best 0.772"
+    ],
+    [
+      "state kirchhoffs junction and loop rules",
+      "MISS",
+      "Pages 20-21  best 0.819"
+    ],
+    [
+      "balance condition of a wheatstone bridge",
+      "rank 1",
+      "Page 21  best 0.809"
+    ],
+    [
+      "what is the lorentz force",
+      "rank 1",
+      "Page 3  best 0.786"
+    ],
+    [
+      "motion of a charged particle in a magnetic field",
+      "rank 1",
+      "Page 6  best 0.846"
+    ],
+    [
+      "state the biot savart law",
+      "rank 2",
+      "Page 26  best 0.737"
+    ],
+    [
+      "magnetic field on the axis of a circular current loop",
+      "rank 2",
+      "Page 22  best 0.888"
+    ],
+    [
+      "state amperes circuital law",
+      "rank 3",
+      "Page 13  best 0.779"
+    ],
+    [
+      "magnetic field inside a solenoid",
+      "rank 1",
+      "Page 16  best 0.833"
+    ],
+    [
+      "force between two parallel current carrying wires",
+      "rank 1",
+      "Pages 16-17  best 0.801"
+    ],
+    [
+      "torque on a current carrying loop in a magnetic field",
+      "rank 1",
+      "Pages 18-19  best 0.865"
+    ],
+    [
+      "how does a moving coil galvanometer work",
+      "rank 2",
+      "Page 27  best 0.833"
+    ],
+    [
+      "what is the structure of benzene",
+      "abstain",
+      "best 0.635"
+    ],
+    [
+      "explain the process of photosynthesis",
+      "abstain",
+      "best 0.650"
+    ],
+    [
+      "what are the laws of mendelian inheritance",
+      "abstain",
+      "best 0.604"
+    ],
+    [
+      "state faradays law of electromagnetic induction",
+      "abstain",
+      "best 0.740"
+    ],
+    [
+      "what is the photoelectric effect",
+      "abstain",
+      "best 0.692"
+    ],
+    [
+      "explain youngs double slit experiment",
+      "abstain",
+      "best 0.651"
+    ],
+    [
+      "what is the de broglie wavelength",
+      "abstain",
+      "best 0.579"
+    ],
+    [
+      "how does a pn junction diode work",
+      "abstain",
+      "best 0.692"
+    ],
+    [
+      "what is nuclear binding energy",
+      "abstain",
+      "best 0.618"
+    ],
+    [
+      "who won the 2011 cricket world cup",
+      "abstain",
+      "best 0.475"
+    ],
+    [
+      "what is the capital of australia",
+      "abstain",
+      "best 0.452"
+    ],
+    [
+      "how do i apply for a passport",
+      "abstain",
+      "best 0.487"
+    ]
+  ]
+}

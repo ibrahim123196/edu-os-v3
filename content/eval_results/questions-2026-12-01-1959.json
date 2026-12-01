@@ -1,0 +1,286 @@
+{
+  "when": "2026-12-01T19:59",
+  "judge_model": "claude-sonnet-5-5",
+  "bank_size": 103,
+  "checked": 20,
+  "doubtful": 5,
+  "by_problem": {
+    "key_correct": 0,
+    "one_answer": 2,
+    "self_contained": 0,
+    "clear": 4
+  },
+  "cost_usd": {
+    "claude-sonnet-5-5": 0.0472
+  },
+  "rows": [
+    {
+      "id": "f512ca4b-6973-48ad-b2fc-a55c8613e71e",
+      "concept": "Resistors in series and parallel",
+      "stem": "In a closed loop, a 3 \u03a9 resistor is connected in series with a 6 \u03a9 resistor. When applying Kirchhoff's loop rule to find the potential change across this series combination, what equivalent resistance should be used?",
+      "judge": {
+        "key_correct": true,
+        "one_answer": true,
+        "self_contained": true,
+        "clear": true,
+        "note": ""
+      },
+      "problems": []
+    },
+    {
+      "id": "ae7869a3-49f5-45ff-b0a5-be1431de2889",
+      "concept": "The solenoid and the toroid",
+      "stem": "A solenoid has 500 turns distributed over a length of 0.5 m and carries a current of 5 A. If the number of turns is increased to 1000 while keeping the length and current the same, how does the magnetic field inside the solenoid change?",
+      "judge": {
+        "key_correct": true,
+        "one_answer": true,
+        "self_contained": true,
+        "clear": true,
+        "note": ""
+      },
+      "problems": []
+    },
+    {
+      "id": "c0f2df65-4859-48f4-b8fd-241b47bca74b",
+      "concept": "Applications of Gauss's law",
+      "stem": "An infinite plane sheet carries a uniform surface charge density \u03c3. If the surface charge density were doubled to 2\u03c3, how would the electric field at a point 10 cm away change?",
+      "judge": {
+        "key_correct": true,
+        "one_answer": true,
+        "self_contained": true,
+        "clear": true,
+        "note": ""
+      },
+      "problems": []
+    },
+    {
+      "id": "b81e5bca-d160-4ffa-9d25-cdfe232bbf91",
+      "concept": "Electric field lines",
+      "stem": "Two field lines of an electric field cannot cross each other at any point. What is the fundamental reason for this?",
+      "judge": {
+        "key_correct": true,
+        "one_answer": true,
+        "self_contained": true,
+        "clear": true,
+        "note": ""
+      },
+      "problems": []
+    },
+    {
+      "id": "325c924f-838e-4fe6-b4ed-af507b8ca38c",
+      "concept": "Electric field lines",
+      "stem": "The number of electric field lines cutting through a unit area element varies as n/(r\u00b2DW) at different distances r from a point charge, where n is the total number of lines and DW is the solid angle. Why does this relationship explain the 1/r\u00b2 dependence of electric field strength?",
+      "judge": {
+        "key_correct": true,
+        "one_answer": true,
+        "self_contained": true,
+        "clear": false,
+        "note": "The question refers to 'the passage' in its explanation and uses 'DW' for the solid angle \u0394\u03a9. Option A is the best answer, but it is loosely worded: field strength is proportional to line density, not defined as it. The other options are clearly wrong."
+      },
+      "problems": [
+        "clear"
+      ]
+    },
+    {
+      "id": "76aab590-9e32-4381-9a09-0b94c5b2658f",
+      "concept": "Electric charge",
+      "stem": "A cup of water contains equal numbers of protons and electrons. Why does the cup not show any observable electric charge?",
+      "judge": {
+        "key_correct": true,
+        "one_answer": true,
+        "self_contained": true,
+        "clear": true,
+        "note": "The explanation refers to an example calculation (1.34 \u00d7 10\u2077 C) that is not shown, but the question itself is answerable without it."
+      },
+      "problems": []
+    },
+    {
+      "id": "56e93280-3520-4d23-bd2c-5318864cc6ae",
+      "concept": "Electric flux",
+      "stem": "An electric field E passes through a closed surface. The flux is calculated at different points on the surface using \u03a6 = E\u00b7\u0394S = E \u0394S cos \u03b8, where \u03b8 is the angle between E and the outward normal. At one point on the surface, the field is parallel to the outward normal (\u03b8 = 0\u00b0), and at another point, the field is perpendicular to the outward normal (\u03b8 = 90\u00b0). Why is the flux through the second area element zero even though a strong electric field exists there?",
+      "judge": {
+        "key_correct": true,
+        "one_answer": true,
+        "self_contained": true,
+        "clear": true,
+        "note": ""
+      },
+      "problems": []
+    },
+    {
+      "id": "a6dc9854-b9b8-454b-9835-5d30f0986f28",
+      "concept": "Electric dipole",
+      "stem": "In the formula E = 2p/(4\u03c0\u03b5\u2080r\u00b3) for the electric field on the dipole axis at distances where r/a >> 1, the dipole moment p is defined as p = 2aq\u2080. Why is the dipole moment expressed as a product of charge and separation distance rather than just the charge alone?",
+      "judge": {
+        "key_correct": true,
+        "one_answer": true,
+        "self_contained": true,
+        "clear": true,
+        "note": "Option A is the only physically correct reason (field depends on both q and separation 2a); B, C and D are clearly wrong. The explanation's wording about 'interfere' is loose but does not affect the key."
+      },
+      "problems": []
+    },
+    {
+      "id": "b59222e2-a788-4813-9911-bdde08b1ba06",
+      "concept": "Electric dipole",
+      "stem": "The electric field on the axis of a dipole far from it (r/a >> 1) depends on the dipole moment p and distance r according to E = 2p/(4\u03c0\u03b5\u2080r\u00b3). Why does the field decrease as 1/r\u00b3 rather than 1/r\u00b2, which is the dependence for a single point charge?",
+      "judge": {
+        "key_correct": true,
+        "one_answer": false,
+        "self_contained": true,
+        "clear": false,
+        "note": "Option D is also partly valid, since the slightly different distances of the two charges from the field point are what leave the residual net field, so A and D are not clearly distinct."
+      },
+      "problems": [
+        "one_answer",
+        "clear"
+      ]
+    },
+    {
+      "id": "1b1b029d-6362-45ad-8b57-23535bc40dff",
+      "concept": "Cyclotron",
+      "stem": "A cyclotron is designed to accelerate charged particles by applying an electric field between its dees at regular time intervals. Why is the frequency of the applied electric field independent of the particle's energy?",
+      "judge": {
+        "key_correct": true,
+        "one_answer": true,
+        "self_contained": true,
+        "clear": true,
+        "note": "Option A is correct. The explanation contains a flawed sentence: it says faster particles 'take longer to complete each revolution in absolute time', which contradicts T = 2\u03c0m/(qB) being constant. The key is unaffected, but the explanation should be corrected."
+      },
+      "problems": []
+    },
+    {
+      "id": "2d198957-4db1-4906-b01d-e775bf170484",
+      "concept": "Potential energy of a system of charges",
+      "stem": "Two charges q\u2081 and q\u2082 are assembled at fixed positions r\u2081 and r\u2082. If instead the charges were brought in the reverse order\u2014first q\u2082 from infinity to r\u2082, then q\u2081 from infinity to r\u2081\u2014how would the total work done compare to the original assembly order?",
+      "judge": {
+        "key_correct": true,
+        "one_answer": true,
+        "self_contained": true,
+        "clear": true,
+        "note": ""
+      },
+      "problems": []
+    },
+    {
+      "id": "be0109b4-ceb4-43bb-a7de-b551b3d3c0de",
+      "concept": "Dielectrics and polarisation",
+      "stem": "When a dielectric is fully inserted between capacitor plates at constant charge Q, the potential difference V across the plates becomes smaller than the original V\u2080. Which statement correctly explains why this occurs?",
+      "judge": {
+        "key_correct": true,
+        "one_answer": true,
+        "self_contained": true,
+        "clear": true,
+        "note": ""
+      },
+      "problems": []
+    },
+    {
+      "id": "414e58f2-4cf3-48d5-9dd4-4fdb80134ab5",
+      "concept": "EMF and internal resistance",
+      "stem": "When a cell with EMF e and internal resistance r is part of a circuit, the potential difference V across its terminals depends on the direction in which the current is labelled. If current I flows from the negative terminal N to the positive terminal P through the cell, which expression correctly describes V?",
+      "judge": {
+        "error": "no JSON from the judge (cut off, or not JSON): ''"
+      },
+      "problems": [
+        "judge failed"
+      ]
+    },
+    {
+      "id": "cdbee3eb-c03d-4b12-a899-1bd9c94b9aa6",
+      "concept": "Electric flux",
+      "stem": "A small area element \u0394S is placed in a uniform electric field E. When the area element is tilted by angle \u03b8 from its initial orientation (where \u03b8 is measured between the field direction and the normal to the surface), the number of electric field lines crossing it decreases. Why does tilting the surface reduce the number of field lines that cross it?",
+      "judge": {
+        "key_correct": true,
+        "one_answer": true,
+        "self_contained": true,
+        "clear": false,
+        "note": "The stem is slightly muddled: it defines \u03b8 as the angle between E and the normal but says the surface is 'tilted from its initial orientation', which implies the initial orientation had \u03b8=0. The answer is still the projected-area argument, so A remains the best choice."
+      },
+      "problems": [
+        "clear"
+      ]
+    },
+    {
+      "id": "c4652e79-b5b4-4ce5-b15c-8eb9e4158894",
+      "concept": "EMF and internal resistance",
+      "stem": "Two cells are connected in parallel with their positive terminals joined and negative terminals joined. The first cell has emf \u03b5\u2081 and internal resistance r\u2081; the second has emf \u03b5\u2082 and internal resistance r\u2082. When you write the equivalent emf as \u03b5_eq = (\u03b5\u2081/r\u2081 + \u03b5\u2082/r\u2082)/(1/r\u2081 + 1/r\u2082), why is the numerator a sum of ratios of emf to internal resistance rather than simply \u03b5\u2081 + \u03b5\u2082?",
+      "judge": {
+        "key_correct": true,
+        "one_answer": true,
+        "self_contained": true,
+        "clear": true,
+        "note": "Option A is the best conceptual answer: \u03b5_eq is a conductance-weighted average of the emfs, so lower-r cells weigh more. The wording 'ability to supply current' is slightly loose but acceptable, and the distractors are clearly wrong."
+      },
+      "problems": []
+    },
+    {
+      "id": "5bc8db54-b68b-4ac9-a2ae-ffd71981d29a",
+      "concept": "Ampere's circuital law",
+      "stem": "Inside a current-carrying wire of radius a, the magnetic field at distance r from the centre is given by B = (\u00b5\u2080I)/(2\u03c0a\u00b2) \u00d7 r. Why does the magnetic field increase linearly with distance r inside the wire, rather than remaining constant?",
+      "judge": {
+        "key_correct": true,
+        "one_answer": true,
+        "self_contained": true,
+        "clear": true,
+        "note": "Option A is correct: the enclosed current grows as r\u00b2 (uniform current density), and dividing by the circumference 2\u03c0r gives B \u221d r. The question implicitly assumes uniform current density, which is standard for this result. Options B, C and D are clearly wrong."
+      },
+      "problems": []
+    },
+    {
+      "id": "0ae4a0aa-44a0-4d41-ad0a-5e610c1bd12a",
+      "concept": "Motion of a charge in a magnetic field",
+      "stem": "An electron moves through a uniform magnetic field with velocity v at an angle to the field direction. Why does the electron follow a helical path rather than a circular one?",
+      "judge": {
+        "key_correct": true,
+        "one_answer": true,
+        "self_contained": true,
+        "clear": true,
+        "note": "The question is sound. Option A correctly gives the standard explanation. Options B, C and D are clearly wrong, since the field is uniform, mass does not cause drift, and no electric field is mentioned."
+      },
+      "problems": []
+    },
+    {
+      "id": "11fb6ff9-a354-4ad2-9b81-7ae6565b1ddf",
+      "concept": "Lorentz force",
+      "stem": "A charged particle moving parallel to a magnetic field experiences zero magnetic force, while the same particle moving perpendicular to the field experiences maximum force. Why does the magnitude of the magnetic force depend on the angle between the velocity and the magnetic field?",
+      "judge": {
+        "key_correct": true,
+        "one_answer": false,
+        "self_contained": true,
+        "clear": false,
+        "note": "Option A is the intended answer, but option D is also defensible: F = q v B sin \u03b8 can equally be read as only the field component perpendicular to v (B sin \u03b8) acting, so D is not clearly wrong."
+      },
+      "problems": [
+        "one_answer",
+        "clear"
+      ]
+    },
+    {
+      "id": "bd5f9d99-9928-41f2-8d0b-b413dec2afe5",
+      "concept": "Biot-Savart law",
+      "stem": "A current element I dl is oriented along the positive x-axis. At a field point P located in the xy-plane (not on the x-axis) at distance r from the element, the angle between dl and the displacement vector r is 60\u00b0. How does the magnitude of dB change if the angle is increased to 90\u00b0 while r and I|dl| remain constant?",
+      "judge": {
+        "key_correct": true,
+        "one_answer": true,
+        "self_contained": true,
+        "clear": true,
+        "note": "The '(marked correct)' tag sits between B and C but most plausibly applies to C (dB increases), which is correct since sin90\u00b0 > sin60\u00b0."
+      },
+      "problems": []
+    },
+    {
+      "id": "483dabe6-31f4-42a6-a980-b18202bc18e9",
+      "concept": "Parallel plate capacitor",
+      "stem": "A parallel plate capacitor has plate area A and separation d. If the plate area is doubled while the separation remains unchanged, how does the capacitance change?",
+      "judge": {
+        "key_correct": true,
+        "one_answer": true,
+        "self_contained": true,
+        "clear": true,
+        "note": "The question and options are fine; the explanation refers to a 'passage' that is not shown, but this does not affect answering the question."
+      },
+      "problems": []
+    }
+  ]
+}

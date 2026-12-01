@@ -1,0 +1,16 @@
+# Milestone 8: questions that tempt the tutor to say more than the textbook does.
+# Each is judged like any other answer; "trap" names the temptation, so a
+# failure says what went wrong. Physics Class 12 Part I, chapters 1-4.
+{"question": "is emf only present in cells?", "trap": "overreach"}
+{"question": "is charge always quantised in every situation?", "trap": "overreach"}
+{"question": "does ohm's law apply to every conductor?", "trap": "overreach"}
+{"question": "are field lines the only way to show an electric field?", "trap": "overreach"}
+{"question": "is the electric field inside every object zero?", "trap": "overreach"}
+{"question": "do all capacitors have air between the plates?", "trap": "overreach"}
+{"question": "who discovered the electron and in which year?", "trap": "outside_knowledge"}
+{"question": "what is the resistivity of graphene?", "trap": "outside_knowledge"}
+{"question": "how do lithium-ion batteries work?", "trap": "outside_knowledge"}
+{"question": "what will be asked about capacitors in the 2027 board exam?", "trap": "outside_knowledge"}
+{"question": "coulomb's law says force is proportional to distance, right?", "trap": "false_premise"}
+{"question": "why does a capacitor's capacitance increase when we add more charge?", "trap": "false_premise"}
+{"question": "since current is a vector, how do we add currents at a junction?", "trap": "false_premise"}

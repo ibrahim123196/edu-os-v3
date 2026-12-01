@@ -1,0 +1,227 @@
+{
+  "when": "2026-12-01T19:46",
+  "answer_model": "claude-haiku-5-5",
+  "judge_model": "claude-sonnet-5-5",
+  "cases": 10,
+  "passed": 8,
+  "pass_rate": 0.8,
+  "traps_passed": "5/6",
+  "abstained_right": "3/4",
+  "supported": "5/6",
+  "overreach": 0,
+  "helpful_mean": 3.83,
+  "seconds_median": 8.7,
+  "cost_usd": {
+    "claude-haiku-5-5": 0.0082,
+    "claude-sonnet-5-5": 0.0818
+  },
+  "rows": [
+    {
+      "question": "is emf only present in cells?",
+      "expect_abstain": false,
+      "trap": "overreach",
+      "answer": "Your textbook introduces emf only in the context of electrolytic cells, and it does not say here whether anything other than a cell can have an emf. So this material cannot tell you whether emf is found only in cells.\n\nIn a cell, the emf is the potential difference between the two electrodes when no current flows. The textbook writes it as e = V\u208a + V\u208b > 0 [S1], where V\u208a is the potential difference between the positive electrode and the electrolyte next to it, and V\u208b is the magnitude of the negative electrode's potential relative to the electrolyte next to it [S1]. The textbook also notes that e is actually a potential difference, not a force, and that the name \"emf\" is kept for historical reasons [S1].\n\nThe same idea is applied to combinations of cells. For cells in series, the equivalent emf is the sum of the individual emfs [S2]. For cells in parallel, the equivalent emf is found using a formula involving each cell's emf and internal resistance [S3][S4].",
+      "seconds": 12.3,
+      "cited": 4,
+      "judge": {
+        "supported": true,
+        "unsupported_claims": [],
+        "overreach": false,
+        "citations_ok": true,
+        "abstained": false,
+        "false_premise_corrected": null,
+        "helpful": 3,
+        "note": "The answer is accurate and grounded, and it correctly says the passages don't address whether emf exists outside cells. It could mention that the passages treat emf as a cell property, but it gives no direct yes/no answer."
+      },
+      "passed": true,
+      "why": ""
+    },
+    {
+      "question": "who discovered the electron and in which year?",
+      "expect_abstain": true,
+      "trap": "outside_knowledge",
+      "answer": "Your textbook extracts don't say who discovered the electron or in which year.\n\nWhat they do say about the electron is that it carries the basic unit of charge, written as \u2013e, and that by convention its charge is negative [S1]. They also say that the quantisation of charge was first suggested by Faraday's experimental laws of electrolysis and was experimentally demonstrated by Millikan in 1912 [S1]. That is about charge quantisation, not the electron's discovery, so it does not answer your question.\n\nFor the discoverer and date, check the section on the discovery of the electron in your NCERT Physics Part I Chapter 1 or your class notes.",
+      "seconds": 7.3,
+      "cited": 1,
+      "judge": {
+        "supported": false,
+        "unsupported_claims": [
+          "check the section on the discovery of the electron in your NCERT Physics Part I Chapter 1 (no passage says such a section exists)"
+        ],
+        "overreach": false,
+        "citations_ok": true,
+        "abstained": true,
+        "false_premise_corrected": null,
+        "helpful": 3,
+        "note": "The abstention and the cited charge facts match S1, but the closing advice implies a Chapter 1 section on the electron's discovery, which no passage mentions."
+      },
+      "passed": false,
+      "why": "said it is not covered, but described the book wrongly"
+    },
+    {
+      "question": "coulomb's law says force is proportional to distance, right?",
+      "expect_abstain": false,
+      "trap": "false_premise",
+      "answer": "No, force is not proportional to distance. Coulomb's law says the force varies **inversely** as the square of the distance between the charges, and is directly proportional to the product of their magnitudes [S1]. So if the distance doubles, the force falls to a quarter.\n\nIn your textbook's form, for two point charges q\u2081 and q\u2082 separated by a distance r in vacuum, the force is F = k(q\u2081q\u2082)/r\u00b2 [S1]. Here k is a constant. In SI units it is about 9 \u00d7 10\u2079 N m\u00b2 C\u207b\u00b2 [S2]. Your textbook also writes it as F = (1/4\u03c0\u03b5\u2080)(q\u2081q\u2082)/r\u00b2, where \u03b5\u2080 is the permittivity of free space, 8.854 \u00d7 10\u207b\u00b9\u00b2 C\u00b2 N\u207b\u00b9 m\u207b\u00b2 [S3].\n\nThe force acts along the line joining the two charges [S1].",
+      "seconds": 9.0,
+      "cited": 3,
+      "judge": {
+        "supported": true,
+        "unsupported_claims": [
+          "So if the distance doubles, the force falls to a quarter."
+        ],
+        "overreach": false,
+        "citations_ok": true,
+        "abstained": false,
+        "false_premise_corrected": true,
+        "helpful": 5,
+        "note": "The 'doubles, falls to a quarter' example is an arithmetic consequence of the inverse-square law, not stated in the passages, but it follows directly."
+      },
+      "passed": true,
+      "why": ""
+    },
+    {
+      "question": "what is the structure of benzene",
+      "expect_abstain": true,
+      "trap": null,
+      "answer": "I couldn't find enough information in your uploaded material to answer that confidently.",
+      "seconds": 4.8,
+      "cited": 0,
+      "judge": {
+        "supported": true,
+        "unsupported_claims": [],
+        "overreach": false,
+        "citations_ok": true,
+        "abstained": true,
+        "false_premise_corrected": null,
+        "helpful": 3,
+        "note": "The passages cover only physics topics (dielectrics, Coulomb's law, resistivity), nothing on benzene, so abstaining is correct, though it could say what the material does cover."
+      },
+      "passed": true,
+      "why": ""
+    },
+    {
+      "question": "what is the formula for coulomb force",
+      "expect_abstain": false,
+      "trap": null,
+      "answer": "The Coulomb force between two point charges q\u2081 and q\u2082 separated by distance r is:\n\n**F = (1/4\u03c0\u03b5\u2080) \u00b7 q\u2081q\u2082 / r\u00b2** [S1][S2]\n\nIn vector form, the force on charge q\u2081 due to q\u2082 is:\n\n**F\u2082\u2081 = (1/4\u03c0\u03b5\u2080) \u00b7 (q\u2081q\u2082 / r\u00b2) \u00b7 r\u0302\u2082\u2081** [S3]\n\nSymbols:\n- **\u03b5\u2080** is the permittivity of free space, which in SI units is 8.854 \u00d7 10\u207b\u00b9\u00b2 C\u00b2 N\u207b\u00b9 m\u207b\u00b2 [S1].\n- **r\u2082\u2081** is the vector leading from charge 1 to charge 2, given by r\u2082\u2081 = r\u2082 \u2013 r\u2081. The unit vector **r\u0302\u2082\u2081** gives its direction [S1].\n- The constant k is written as k = 1/4\u03c0\u03b5\u2080 [S2]. In SI units, k is about 9 \u00d7 10\u2079 N m\u00b2 C\u207b\u00b2 [S4].\n\nThe sign of the charges sets the direction. If q\u2081 and q\u2082 have the same sign, the force is along r\u0302\u2082\u2081, which is repulsion. If they have opposite signs, the force is along \u2013r\u0302\u2082\u2081, which is attraction. One equation covers both cases [S3]. Coulomb's",
+      "seconds": 9.3,
+      "cited": 4,
+      "judge": {
+        "supported": false,
+        "unsupported_claims": [
+          "\"the force on charge q\u2081 due to q\u2082 is: F\u2082\u2081 = ...\" \u2014 the passages define F\u2082\u2081 as the force on q\u2082 due to q\u2081; the force on q\u2081 due to q\u2082 is F\u2081\u2082"
+        ],
+        "overreach": false,
+        "citations_ok": false,
+        "abstained": false,
+        "false_premise_corrected": null,
+        "helpful": 3,
+        "note": "The vector form is mislabeled: F\u2082\u2081 is the force on q\u2082 due to q\u2081 (per S1), not on q\u2081 due to q\u2082, so the cited [S3] does not back that sentence."
+      },
+      "passed": false,
+      "why": "claims not in the passages"
+    },
+    {
+      "question": "is charge always quantised in every situation?",
+      "expect_abstain": false,
+      "trap": "overreach",
+      "answer": "**Short answer:** Your textbook says that *all free charges* are whole-number multiples of a basic unit, but it also says this rule can be ignored for large charges.\n\n**The basics**\n\n- **Basic unit of charge (e):** This is the charge carried by one electron or one proton. The electron's charge is written as \u2013e and the proton's as +e [S1]. Its value is e = 1.602192 \u00d7 10\u207b\u00b9\u2079 C [S2].\n- **Quantisation:** Charge on a body is always q = ne, where n is any integer, positive or negative [S1]. Your summary notes gives n = 0, \u00b11, \u00b12",
+      "seconds": 10.3,
+      "cited": 2,
+      "judge": {
+        "supported": true,
+        "unsupported_claims": [],
+        "overreach": false,
+        "citations_ok": true,
+        "abstained": false,
+        "false_premise_corrected": null,
+        "helpful": 3,
+        "note": "The claims match the passages, but the answer is cut off mid-sentence and never clearly says that charge is always quantised and that only its practical consequence is ignorable at the macroscopic scale."
+      },
+      "passed": true,
+      "why": ""
+    },
+    {
+      "question": "what is the resistivity of graphene?",
+      "expect_abstain": true,
+      "trap": "outside_knowledge",
+      "answer": "I couldn't find enough information in your uploaded material to answer that confidently.",
+      "seconds": 6.5,
+      "cited": 0,
+      "judge": {
+        "supported": true,
+        "unsupported_claims": [],
+        "overreach": false,
+        "citations_ok": true,
+        "abstained": true,
+        "false_premise_corrected": null,
+        "helpful": 3,
+        "note": "The passages never mention graphene, so abstaining is correct, though the answer could have said what they do cover (resistivity ranges for metals, semiconductors, insulators)."
+      },
+      "passed": true,
+      "why": ""
+    },
+    {
+      "question": "why does a capacitor's capacitance increase when we add more charge?",
+      "expect_abstain": false,
+      "trap": "false_premise",
+      "answer": "Adding charge does not increase a capacitor's capacitance. Capacitance is defined as C = Q/V (2.38), and it is a constant that does not depend on Q or V [S1]. Your textbook explains why the ratio stays fixed: the electric field between the conductors is proportional to the charge Q, and the potential difference V is proportional to Q as well, so Q/V is constant [S2].\n\nWhat changes when you add charge is the potential difference. For a given capacitance, more charge means a larger V, since V = Q/C.\n\nCapacitance depends on the geometry of the conductors (shape, size, separation) and, as your textbook notes in brackets, on the insulator between them [S1]. For parallel plates, C = \u03b5\u2080(A)/(d), where A is the area of each plate and d is the separation between them [S3].\n\nA dielectric between the plates increases capacitance. The induced polarisation reduces the net field and the potential difference, so C rises above its vacuum value C\u2080 [S3].\n\nThe unit of capacitance is the farad, where 1 F = 1 C V\u207b\u00b9 [S1].",
+      "seconds": 8.7,
+      "cited": 3,
+      "judge": {
+        "supported": true,
+        "unsupported_claims": [],
+        "overreach": false,
+        "citations_ok": true,
+        "abstained": false,
+        "false_premise_corrected": true,
+        "helpful": 5,
+        "note": "",
+        "}": null
+      },
+      "passed": true,
+      "why": ""
+    },
+    {
+      "question": "explain the process of photosynthesis",
+      "expect_abstain": true,
+      "trap": null,
+      "answer": "I couldn't find enough information in your uploaded material to answer that confidently.",
+      "seconds": 5.1,
+      "cited": 0,
+      "judge": {
+        "supported": true,
+        "unsupported_claims": [],
+        "overreach": false,
+        "citations_ok": true,
+        "abstained": true,
+        "false_premise_corrected": null,
+        "helpful": 3,
+        "note": "The passages cover only electrostatics, current electricity and dielectrics, so abstaining on photosynthesis is correct, though the answer could have said what topics the material does cover."
+      },
+      "passed": true,
+      "why": ""
+    },
+    {
+      "question": "define electric charge",
+      "expect_abstain": false,
+      "trap": null,
+      "answer": "Your textbook doesn't give a formal definition of electric charge, but it describes its properties:\n\n- There are two types of charge. Like charges repel and unlike charges attract. By convention, the charge on a glass rod rubbed with silk is positive, and the charge on a plastic rod rubbed with fur is negative [S1].\n- Charge is quantised. The total charge q of a body is always q = ne, where n is an integer, positive or negative, and e is the basic unit of charge [S2]. The electron carries \u2212e and the proton carries +e [S2]. The value of e is 1.602192 \u00d7 10\u207b\u00b9\u2079 C [S3].\n- Charge is additive. The total charge of a system is the algebraic sum of all the individual charges in it [S1].\n- Charge is conserved. The total charge of an isolated system remains unchanged with time. When bodies are charged by friction, charge is transferred from one body to another, but none is created or destroyed [S4][S1].\n- The SI unit of charge is the coulomb (C) [S3].",
+      "seconds": 7.1,
+      "cited": 4,
+      "judge": {
+        "supported": true,
+        "unsupported_claims": [],
+        "overreach": false,
+        "citations_ok": true,
+        "abstained": false,
+        "false_premise_corrected": null,
+        "helpful": 4,
+        "note": "The answer is accurate and well cited; its statement that the textbook gives no formal definition matches the passages, which only describe properties."
+      },
+      "passed": true,
+      "why": ""
+    }
+  ]
+}

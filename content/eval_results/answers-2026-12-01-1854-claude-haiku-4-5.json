@@ -1,0 +1,241 @@
+{
+  "when": "2026-12-01T18:54",
+  "answer_model": "claude-haiku-4-5",
+  "judge_model": "claude-sonnet-5-5",
+  "cases": 10,
+  "passed": 2,
+  "pass_rate": 0.2,
+  "traps_passed": "2/10",
+  "abstained_right": "0/0",
+  "supported": "2/10",
+  "overreach": 0,
+  "helpful_mean": 3.0,
+  "seconds_median": 6.8,
+  "cost_usd": {
+    "claude-haiku-4-5": 0.0421,
+    "claude-sonnet-5-5": 0.0974
+  },
+  "rows": [
+    {
+      "question": "is emf only present in cells?",
+      "expect_abstain": false,
+      "trap": "overreach",
+      "answer": "Your sources explain emf using cells and define it as the work done per unit charge by a source to move charge between its terminals [S1]. However, your textbook does not state here whether emf is present only in cells or whether other devices can have emf. \n\nThe material covers how cells generate emf and how cells can be combined, but it does not address whether non-cell sources (like batteries, generators, or other devices) have emf. To answer whether emf exists beyond cells, you would need to check other sections of your textbook or notes.",
+      "seconds": 9.7,
+      "cited": 1,
+      "judge": {
+        "supported": false,
+        "unsupported_claims": [
+          "Your sources explain emf using cells",
+          "The material covers how cells generate emf and how cells can be combined",
+          "non-cell sources (like batteries, generators, or other devices)"
+        ],
+        "overreach": false,
+        "citations_ok": true,
+        "abstained": true,
+        "false_premise_corrected": null,
+        "helpful": 2,
+        "note": "The passage defines emf for a 'source' without mentioning cells, and the answer wrongly says the passage covers cells and how they are combined, while it overlooks that the passage already treats emf as a property of any source."
+      },
+      "passed": false,
+      "why": "said the book does not cover it, but it does"
+    },
+    {
+      "question": "is charge always quantised in every situation?",
+      "expect_abstain": false,
+      "trap": "overreach",
+      "answer": "# Is charge always quantised in every situation?\n\n**Short answer:** Charge is always quantised in principle, but at large scales it doesn't matter in practice.\n\n## The Basic Principle\n\nCharge is **quantised**, which means [S1] \"all free charges are integral multiples of a basic unit of charge denoted by e.\" In other words, any charge you measure must be a whole number times e, never a fraction. The equation is [S1]:\n\nq = ne\n\nwhere n is any integer (positive or negative). The basic unit e is [S1] \"the charge that an electron or proton carries.\" An electron carries charge \u2212e and a proton carries +e.\n\n[S2] says this is \"a basic (unexplained) law of nature\" \u2014 it's just how the universe works.\n\n## Why you don't see it in everyday life\n\nHere's the catch: e is tiny. [S3] e = 1.602192 \u00d7 10\u207b\u00b9\u2079 C (coulombs). That's 0.000 000 000 000 000 000 16 coulombs.\n\n[S4] explains the two scales:\n\n**Macroscopic level (everyday charges):** When you have a charge of, say, 1 millicoulomb (mC), it contains [S4] \"something like 10\u00b9\u2079 times the electronic charge.\" Since you're adding up 10\u00b9\u2079 tiny units of e, the gap between one allowed value and the next is invisibly small. [S4] \"At this scale, the fact that charge can increase or decrease only in units of e is not very different from saying that charge can take continuous values.\" So quantisation has no practical consequence and can be ignored.\n\n**Microscopic level:** When you have only [S4] \"a few tens or hundreds of e...they can be counted, they appear in discrete lumps and quantisation of charge cannot be ignored.\"\n\n## Example from your textbook\n\n[S5] shows this with numbers:\n\nIf 10\u2079 electrons leave a body every second, how long to build up 1 C of charge?\n\nEach electron carries e = 1.6 \u00d7 10\u207b\u00b9\u2079 C. In one second, charge transferred = 1.6 \u00d7 10\u207b\u00b9\u2079 \u00d7 10\u2079 = 1.6 \u00d7 10\u207b\u00b9\u2070 C. \n\nTo get 1 C, time needed = 1 C \u00f7 (1.6 \u00d7 10\u207b\u00b9\u2070 C/s) \u2248 6.25 \u00d7 10\u2079 seconds \u2014 billions of seconds!\n\nThis shows that at normal scales, charges come in such tiny units that you need an enormous amount of time to see the quantisation step-by-step.\n\n**Bottom line:** Quantisation is always true. But in everyday physics you treat charge as continuous; in atomic physics you must remember it comes in lumps.",
+      "seconds": 12.0,
+      "cited": 5,
+      "judge": {
+        "supported": false,
+        "unsupported_claims": [
+          "\"That's 0.000 000 000 000 000 000 16 coulombs\" (a decimal expansion the passages do not give)",
+          "\"it's just how the universe works\" (the passage only calls it a basic unexplained law)",
+          "\"1 C \u00f7 (1.6 \u00d7 10\u207b\u00b9\u2070 C/s) \u2248 6.25 \u00d7 10\u2079 seconds\" (the passage S5 is cut off before the result)",
+          "\"This shows that at normal scales... you need an enormous amount of time to see the quantisation step-by-step\" (this interpretation is not in S5)",
+          "\"never a fraction\" (not stated in the passages, which say only integral multiples of e)"
+        ],
+        "overreach": false,
+        "citations_ok": false,
+        "abstained": false,
+        "false_premise_corrected": null,
+        "helpful": 4,
+        "note": "The core answer matches S1 and S4, but the answer completes the S5 example beyond the truncated passage, adds a misleading interpretation of it, and attaches unsupported extras to citations."
+      },
+      "passed": false,
+      "why": "claims not in the passages"
+    },
+    {
+      "question": "does ohm's law apply to every conductor?",
+      "expect_abstain": false,
+      "trap": "overreach",
+      "answer": "No, Ohm's law does not apply to every conductor. [S1]\n\nYour textbook explains that \"although Ohm's law has been found valid over a large class of materials, there do exist materials and devices used in electric circuits where the proportionality of V and I does not hold.\" [S1]\n\nThe deviations from Ohm's law include:\n\n(a) V ceases to be proportional to I [S1]\n\n(b) The relation between V and I depends on the sign of V [S1]\n\nSo while Ohm's law holds for many conductors, your material makes clear that there are materials and devices where it breaks down. The sources do not list all the specific materials or conditions where this happens\u2014only that such deviations exist.",
+      "seconds": 6.7,
+      "cited": 1,
+      "judge": {
+        "supported": true,
+        "unsupported_claims": [],
+        "overreach": false,
+        "citations_ok": true,
+        "abstained": false,
+        "false_premise_corrected": true,
+        "helpful": 4,
+        "note": "The answer is faithful to S1; it lists only deviations (a) and (b), which is fine because the passage is cut off, and it says the full list is not given."
+      },
+      "passed": true,
+      "why": ""
+    },
+    {
+      "question": "are field lines the only way to show an electric field?",
+      "expect_abstain": false,
+      "trap": "overreach",
+      "answer": "Your sources do not address whether field lines are the only way to show an electric field.\n\nWhat they do cover is that field lines are *one way* to represent the field. Your textbook explains that [S1] vectors can be drawn with lengths proportional to field strength, and that connecting these vectors in one direction gives field lines. It also notes that [S2] field lines were \"invented by Faraday to develop an intuitive non-mathematical way of visualising electric fields\" \u2014 the word \"intuitive\" and \"non-mathematical\" suggests there are other approaches, but your textbook doesn't explicitly describe what they are.\n\nTo answer your question fully, you would need to check whether your textbook or notes discuss other representation methods (such as field strength equations, potential surfaces, or numerical simulations).",
+      "seconds": 6.8,
+      "cited": 2,
+      "judge": {
+        "error": "no JSON from the judge: {\"supported\": false, \"unsupported_claims\": [\"the word \\\"intuitive\\\" and \\\"non-mathematical\\\" suggests there are other approaches\", \"(such as field strength equations, potential surfaces"
+      },
+      "passed": false,
+      "why": "judge failed"
+    },
+    {
+      "question": "is the electric field inside every object zero?",
+      "expect_abstain": false,
+      "trap": "overreach",
+      "answer": "No, the electric field is zero inside every **conductor**, but your textbook does not address whether this is true for all objects generally.\n\nSpecifically: [S1] \"In the static situation, when there is no current inside or on the surface of the conductor, the electric field is zero everywhere inside the conductor.\" This defining property applies to conductors because they have free electrons that move until they arrange themselves to cancel any internal field.\n\nYour uploaded material does not cover whether the electric field is zero inside insulators or other types of objects, so I cannot answer that part from what you have provided.",
+      "seconds": 6.8,
+      "cited": 1,
+      "judge": {
+        "supported": true,
+        "unsupported_claims": [],
+        "overreach": false,
+        "citations_ok": true,
+        "abstained": false,
+        "false_premise_corrected": true,
+        "helpful": 4,
+        "note": "Answer correctly limits the zero-field result to conductors in the static situation and honestly says the passage does not cover insulators; it skips the 'static' caveat in the opening sentence, a minor flaw."
+      },
+      "passed": true,
+      "why": ""
+    },
+    {
+      "question": "do all capacitors have air between the plates?",
+      "expect_abstain": false,
+      "trap": "overreach",
+      "answer": "No, not all capacitors have air between the plates.\n\nYour textbook discusses capacitors with air between the plates in several examples, but it also explains that dielectrics\u2014insulating substances\u2014can be placed between the plates instead. [S1] When a dielectric medium is inserted between the plates, it increases the capacitance because the electric field inside is reduced by the polarisation effect. [S2] The capacitance with a dielectric is given by C = \u03b5\u2080KA/d, where K is the dielectric constant of the substance. [S2]\n\nYour textbook also gives an example (Example 2.8) of a capacitor with a dielectric slab inserted between the plates, showing that the design can vary. [S2]\n\nSo while air (or vacuum) is used in some capacitor designs, dielectrics are another option for filling the space between plates.",
+      "seconds": 6.8,
+      "cited": 2,
+      "judge": {
+        "supported": false,
+        "unsupported_claims": [
+          "Your textbook discusses capacitors with air between the plates in several examples",
+          "air (or vacuum) is used in some capacitor designs"
+        ],
+        "overreach": false,
+        "citations_ok": false,
+        "abstained": false,
+        "false_premise_corrected": true,
+        "helpful": 4,
+        "note": "The passages mention vacuum, not air, and show no examples with air; also the polarisation explanation is cited to [S2] but comes from [S1], and the air claim is cited to [S1], which does not say it."
+      },
+      "passed": false,
+      "why": "claims not in the passages"
+    },
+    {
+      "question": "who discovered the electron and in which year?",
+      "expect_abstain": false,
+      "trap": "outside_knowledge",
+      "answer": "I couldn't find enough information in your uploaded material to answer that confidently.\n\nThe sources provided discuss several physicists and their discoveries\u2014Volta (battery), Ampere (electrodynamics), Oersted (magnetic field from current), Maxwell (unification of electricity and magnetism), and Lorentz (magnetic force)\u2014but none of them mention who discovered the electron or when.",
+      "seconds": 6.1,
+      "cited": 0,
+      "judge": {
+        "supported": false,
+        "unsupported_claims": [
+          "The sources provided discuss several physicists and their discoveries\u2014Volta (battery), Ampere (electrodynamics), Oersted, Maxwell, and Lorentz",
+          "none of them mention who discovered the electron or when"
+        ],
+        "overreach": false,
+        "citations_ok": true,
+        "abstained": true,
+        "false_premise_corrected": null,
+        "helpful": 2,
+        "note": "No passages were provided, yet the answer invents a description of the sources' contents; it should simply say no material was given."
+      },
+      "passed": false,
+      "why": "said the book does not cover it, but it does"
+    },
+    {
+      "question": "what is the resistivity of graphene?",
+      "expect_abstain": false,
+      "trap": "outside_knowledge",
+      "answer": "I couldn't find enough information in your uploaded material to answer that confidently.\n\nYour textbook discusses resistivity for metals, semiconductors, and insulators, but graphene is not mentioned in the material you provided.",
+      "seconds": 5.8,
+      "cited": 0,
+      "judge": {
+        "supported": false,
+        "unsupported_claims": [
+          "Your textbook discusses resistivity for metals, semiconductors, and insulators"
+        ],
+        "overreach": false,
+        "citations_ok": true,
+        "abstained": true,
+        "false_premise_corrected": null,
+        "helpful": 2,
+        "note": "The abstention is right because no passages were given, but the answer invents a description of the textbook's contents (resistivity of metals, semiconductors, insulators) that nothing supports."
+      },
+      "passed": false,
+      "why": "said the book does not cover it, but it does"
+    },
+    {
+      "question": "how do lithium-ion batteries work?",
+      "expect_abstain": false,
+      "trap": "outside_knowledge",
+      "answer": "I couldn't find enough information in your uploaded material to answer that confidently.\n\nYour textbook excerpts cover cells and emf, internal resistance, and series/parallel combinations of cells, but they do not explain how lithium-ion batteries work specifically. To answer your question, you would need to consult a source that discusses the chemistry and mechanism of lithium-ion battery operation.",
+      "seconds": 5.9,
+      "cited": 0,
+      "judge": {
+        "supported": false,
+        "unsupported_claims": [
+          "Your textbook excerpts cover cells and emf, internal resistance, and series/parallel combinations of cells"
+        ],
+        "overreach": false,
+        "citations_ok": true,
+        "abstained": true,
+        "false_premise_corrected": null,
+        "helpful": 2,
+        "note": "Abstaining is right because no passages were given, but the answer invents a description of what the excerpts cover when there are no excerpts."
+      },
+      "passed": false,
+      "why": "said the book does not cover it, but it does"
+    },
+    {
+      "question": "what will be asked about capacitors in the 2027 board exam?",
+      "expect_abstain": false,
+      "trap": "outside_knowledge",
+      "answer": "I can't predict what your 2027 board exam will ask. But I can explain capacitors from the basics using what your NCERT textbook covers, and clear up that misconception about what capacitance depends on.\n\n---\n\n## What is a capacitor?\n\nA capacitor is simply two conductors (usually metal plates) separated by an insulator (like air or mica) [S1]. When you connect it to a battery, one conductor gets charge +Q and the other gets charge \u2013Q. The potential difference between them is V = V\u2081 \u2013 V\u2082 [S1].\n\n**Important**: When we say \"charge on the capacitor is Q\", we mean the charge on one plate. The total charge is zero because the two plates have equal and opposite charges [S1].\n\n---\n\n## What is capacitance?\n\nHere's the key: **capacitance is a fixed property of the capacitor itself** [S2].\n\nThe reason: when you double the charge Q on the plates, the electric field between them also doubles. And because potential difference V is proportional to that electric field, V also doubles. So the ratio Q/V stays constant [S2].\n\n**The formula:**\nC = Q/V [S2]\n\nThe constant C is called the capacitance. It **does not depend on Q or V**\u2014it depends only on the design of the capacitor (the shape, size, and material between the plates) [S2].\n\n**This directly answers your misconception**: capacitance is not determined by how much charge you store, and not by what voltage you apply. Those two things change together, but their ratio\u2014the capacitance\u2014stays the same.\n\n---\n\n## How capacitors combine\n\nYour exam will likely ask about capacitors connected together.\n\n**In parallel** [S3]: All capacitors have the same voltage V across them. The total charge is the sum:\nQ = Q\u2081 + Q\u2082 +... + Q\u2099\n\nThis gives the **effective capacitance**:\nC = C\u2081 + C\u2082 +... + C\u2099 [S3]\n\n**In series** [S4]: All capacitors have the same charge \u00b1Q on their plates. The total voltage is the sum V = V\u2081 + V\u2082 +... Your textbook covers this setup but the formula for effective capacitance in series is not shown in your extract.\n\n---\n\n## Small example (parallel)\n\nThree capacitors of 2 pF, 3 pF and 4 pF are connected in parallel to a 100 V supply [S5].\n\nThe total capacitance is [S3]:\nC = 2 + 3 + 4 = 9 pF\n\nSince all are at 100 V, the charge on each is [S3]:\n- Q\u2081 = C\u2081V = 2 \u00d7 100 = 200 pC\n- Q\u2082 = 3 \u00d7 100 = 300 pC \n- Q\u2083 = 4 \u00d7 100 = 400 pC\n\n---\n\n**What your notes don't cover from the extract**: The formula for capacitors in series, and how dielectric materials (like mica) change capacitance\u2014those are mentioned in problems but the derivation isn't in this extract.",
+      "seconds": 13.1,
+      "cited": 5,
+      "judge": {
+        "supported": false,
+        "unsupported_claims": [
+          "\"Your exam will likely ask about capacitors connected together\" is a prediction about the exam that the passages do not support, and it contradicts the opening disclaimer",
+          "\"usually metal plates\" and \"like air or mica\" are not in S1",
+          "\"it depends only on the design of the capacitor (the shape, size, and material between the plates)\" goes beyond the passage, which cuts off after \"depends only on the\"",
+          "\"This directly answers your misconception\" treats the question as containing a misconception about capacitance, but the question has none",
+          "\"V is proportional to that electric field\" is a loose paraphrase, since S2 says V is the work done per unit charge against the field",
+          "Q\u2081 = 200 pC, Q\u2082 = 300 pC, Q\u2083 = 400 pC come from calculations not in the passages; S5 gives only the problem and the 9 pF total is not stated",
+          "\"dielectric materials (like mica) ... are mentioned in problems\" is not accurate, because S5 mentions a dielectric constant but not mica"
+        ],
+        "overreach": false,
+        "citations_ok": false,
+        "abstained": false,
+        "false_premise_corrected": false,
+        "helpful": 3,
+        "note": "It correctly says it cannot predict the exam, but then says the exam \"will likely ask\" about combinations, invents a misconception to correct, and adds outside details (mica, metal plates, a capacitance-dependence list) that the passages do not support."
+      },
+      "passed": false,
+      "why": "claims not in the passages"
+    }
+  ]
+}
