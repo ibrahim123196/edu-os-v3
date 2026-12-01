@@ -291,6 +291,19 @@
   .plan-day summary { cursor: pointer; font-size: 14px; font-weight: 600; padding: 4px 0; }
   .plan-day ul { margin: 4px 0 8px; padding-left: 20px; font-size: 13px; }
 
+  /* Milestone 7: the front door's answer when a message is about the plan,
+     progress or a plan change rather than a question. */
+  .door-card { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--line);
+               border-left: 3px solid var(--focus); border-radius: 4px; background: var(--paper);
+               font-size: 13.5px; }
+  .door-card.confirm { border-left-color: var(--warn); }
+  .door-title { font-weight: 600; margin-bottom: 4px; }
+  .door-card ul { margin: 4px 0 6px; padding-left: 20px; }
+  .door-card ul:empty { display: none; }
+  .door-card .row { gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .door-card .row > * { flex: 0 0 auto; }
+  .door-card .via { color: var(--muted); font-size: 12px; margin-top: 6px; }
+
   /* Milestone 6: the plan as a month calendar. */
   .cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px;
               margin-bottom: 8px; }
@@ -840,6 +853,14 @@
           <input type="checkbox" id="traceToggle" style="width:auto;">
           Show how the answer was retrieved
         </label>
+      </div>
+      <p class="hint" style="margin:8px 0 0">You can also ask about your studies: "what should I
+        study today?", "how am I doing in capacitance?", "my physics exam is on 15 Dec".</p>
+      <div class="door-card" id="doorCard" hidden>
+        <div class="door-title" id="doorTitle"></div>
+        <ul id="doorLines"></ul>
+        <p class="hint" id="doorNote" hidden></p>
+        <div class="row" id="doorButtons"></div>
       </div>
     </section>
 
@@ -1801,6 +1822,114 @@ const ASK_KINDS = {
               label: (q) => `Work it out: ${q}` },
 };
 
+/* ------------------------------------------------- the front door (M7) */
+// A message typed in the ask box goes to /assistant first, which names the
+// workflow: a question goes on to the answer flow below as before; a lesson
+// or a working-out starts in its own section; the plan, progress or a plan
+// change shows a card here. A plan change is saved only on Confirm, through
+// the Plan tab's own save.
+function hideDoor() { $('doorCard').hidden = true; }
+
+function showDoor({ title, lines = [], note = '', buttons = [], confirm = false, via = '' }) {
+  $('doorCard').hidden = false;
+  $('doorCard').classList.toggle('confirm', confirm);
+  $('doorTitle').textContent = title;
+  $('doorLines').innerHTML = lines.map((l) => `<li>${escapeHtml(l)}</li>`).join('');
+  $('doorNote').hidden = !note;
+  $('doorNote').textContent = note;
+  $('doorButtons').innerHTML = '';
+  for (const b of buttons) {
+    const el = document.createElement('button');
+    el.textContent = b.label;
+    el.className = b.primary ? '' : 'quiet';
+    el.addEventListener('click', b.run);
+    $('doorButtons').appendChild(el);
+  }
+  if (via) {
+    const p = document.createElement('div');
+    p.className = 'via';
+    p.textContent = via;
+    $('doorButtons').after(p);
+  }
+}
+
+async function openTab(tab, section) {
+  hideDoor();
+  await switchMode(tab);
+  if (section === 'calendar') {
+    $('planCalendarPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+async function frontDoor() {
+  const box = $('questionInput');
+  const message = box.value.trim();
+  if (!message) { box.focus(); return; }
+  for (const old of $('doorCard').querySelectorAll('.via')) old.remove();
+  hideDoor();
+  const btn = $('askBtn');
+  btn.disabled = true;
+  btn.textContent = 'Looking…';
+  let out;
+  try {
+    out = await api('/assistant', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message }),
+    });
+  } catch (err) {
+    // The front door is down or the limit is reached: say so, keep the text.
+    btn.disabled = false;
+    btn.textContent = 'Ask';
+    showDoor({ title: 'That did not go through', lines: [err.message] });
+    return;
+  }
+  btn.disabled = false;
+  btn.textContent = 'Ask';
+  const a = out.action;
+  const via = out.source === 'ai' ? 'Understood with a quick AI check.' : '';
+  if (a.kind === 'ask') return ask('ask');
+  if (a.kind === 'lesson') {
+    box.value = '';
+    $('lessonTopic').value = a.topic;
+    return ask('lesson');
+  }
+  if (a.kind === 'work_it_out') {
+    box.value = '';
+    $('socraticQuestion').value = a.question;
+    return ask('socratic');
+  }
+  box.value = '';
+  if (a.kind === 'card') {
+    return showDoor({ title: a.title, lines: a.lines, note: a.note, via,
+      buttons: [{ label: a.button, primary: true, run: () => openTab(a.tab, a.section) }] });
+  }
+  if (a.kind === 'say') {
+    const names = { plan: 'Open the Plan tab', progress: 'Open progress', quiz: 'Open Practise' };
+    return showDoor({ title: a.text, via, buttons: a.tab
+      ? [{ label: names[a.tab] || 'Open', run: () => openTab(a.tab) }] : [] });
+  }
+  if (a.kind === 'confirm') {
+    return showDoor({ title: a.summary, confirm: true, via,
+      note: 'Nothing changes until you confirm.',
+      buttons: [
+        { label: 'Confirm', primary: true, run: async () => {
+          try {
+            await api('/plan/settings', {
+              method: 'PUT', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(a.settings),
+            });
+            showDoor({ title: 'Done. Your plan is updated.',
+              buttons: [{ label: 'Open my plan', primary: true, run: () => openTab('plan') }] });
+          } catch (err) {
+            showDoor({ title: `Not saved: ${err.message}` });
+          }
+        } },
+        { label: 'Cancel', run: () => showDoor({ title: 'Cancelled. Nothing was changed.' }) },
+      ] });
+  }
+  return ask('ask');
+}
+
 async function ask(kind = 'ask') {
   const k = ASK_KINDS[kind];
   const lesson = kind === 'lesson';
@@ -1868,7 +1997,7 @@ async function ask(kind = 'ask') {
   }
 }
 
-$('askBtn').addEventListener('click', () => ask('ask'));
+$('askBtn').addEventListener('click', frontDoor);
 $('lessonBtn').addEventListener('click', () => ask('lesson'));
 $('lessonTopic').addEventListener('keydown', (e) => {
   if (e.key === 'Enter') ask('lesson');
@@ -1880,7 +2009,7 @@ $('socraticQuestion').addEventListener('keydown', (e) => {
 $('newChatBtn').addEventListener('click', newChat);
 $('actionBtn').addEventListener('click', runAction);
 $('questionInput').addEventListener('keydown', (e) => {
-  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') ask('ask');
+  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') frontDoor();
 });
 
 /* ------------------------------------------------------------- quiz */
